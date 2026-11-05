@@ -5,10 +5,15 @@ import SiteFooter from "../components/SiteFooter.astro";
 interface Props {
     title: string;
     headerTone?: "sky" | "dark";
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    article?: { published: string; modified: string };
+    structuredData?: Record<string, unknown>;
 }
-const { title, headerTone = "dark" } = Astro.props;
+const { title, headerTone = "dark", ...metadata } = Astro.props;
 ---
-<Layout title={title} bgColor="bg-neutral-900">
+<Layout title={title} bgColor="bg-neutral-900" {...metadata}>
     <div class="site-shell min-h-screen bg-neutral-900 text-neutral-100 selection:bg-rose-500 selection:text-neutral-900">
         <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-50 focus:bg-rose-500 focus:p-3 focus:text-black">Skip to content</a>
         <SiteHeader tone={headerTone} />

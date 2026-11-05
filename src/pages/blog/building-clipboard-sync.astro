@@ -1,0 +1,592 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PromptExcerpt from "../../components/PromptExcerpt.astro";
+import { clipboardSync as project } from "../../data/clipboard-sync";
+const prompts = {
+    startingPoint:
+        "I want to create a cross-platform program that works on Mac, Windows, and Linux. Its core functionality is to automatically sync clipboard contents across devices on a local network.\n\nThere are programs that do something similar, such as CrossPaste and Remote Clipboard. The most important thing for my use case is automatic updating: I want to copy something on my Mac and paste it on my Windows machine right away, without a separate step to send the item to the other clipboard.\n\nIt would also be nice to support small file transfers this way. I'd like to copy a file smaller than five megabytes so I can quickly move small ZIP files between computers.\n\nFor device pairing and discovery, we can use an approach similar to CrossPaste's device connection flow:\nhttps://crosspaste.com/en/tutorial/devices\n\nThe UI should be minimal and show the ten most recent clipboard items. Clicking an older item should put it back into the clipboard on that device.\n\nThat list should be accessible from the tray: a menu-bar item at the top of the screen on Mac and an icon in the system tray on Windows. I'm less familiar with Linux, but I'd like an equivalent experience there.\n\nThe UI only needs to handle connecting devices and managing the clipboard. I'd like to use Zig because of its cross-platform compilation support.",
+    voiceInk:
+        "I'm not sure whether this is possible, but my preferred outcome would be to avoid sending VoiceInk transcripts to the other computer. Those transcripts are usually just me talking to you here, and I have no intention or need to paste them onto another device.\n\nIt isn't worth building elaborate detection for this. I'd only want to do it if it's something like a one-line fix.",
+    learning:
+        "I want to look back at the process we used to reach the application's current state. I'd like to understand where our instructions, goals, or implementation led to the challenges we faced.\n\nHow can I give better instructions to navigate or avoid similar complications in future projects?",
+    learningFollowup:
+        "I didn't see the Mac tray performance issue covered in the retrospective. What led to it?\n\nHow should I approach software development with low-level languages? I'm mostly used to building web apps, so concurrency and threading are new to me.\n\nI'd also like to understand how the application could display a pairing code while being unable to handle the connection at the same time.",
+};
+const sections = [
+    { id: "why", title: "The reason", text: "Less time moving files and notes between computers." },
+    { id: "scope", title: "Build, then test", text: "A small scope, tested on real machines." },
+    {
+        id: "polish",
+        title: "Follow the friction",
+        text: "Use evidence to fix delays and keep changes focused.",
+    },
+    { id: "lessons", title: "Improve my prompting", text: "Ask what I could do better next time." },
+    {
+        id: "review",
+        title: "Get another review",
+        text: "Astra found six issues; Claude validated and fixed them.",
+    },
+    { id: "downloads", title: "Try it", text: "Mac and Windows downloads." },
+];
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: project.title,
+    description: project.description,
+    image: new URL(project.image, Astro.site).href,
+    datePublished: project.published,
+    dateModified: project.published,
+    author: { "@type": "Person", name: "Daniel Cluff", url: "https://danielcluff.com" },
+    mainEntityOfPage: new URL(project.href, Astro.site).href,
+};
+---
+
+<SiteLayout
+    title={`${project.title} | Daniel Cluff`}
+    description={project.description}
+    image={project.image}
+    imageAlt={project.imageAlt}
+    article={{ published: project.published, modified: project.published }}
+    structuredData={structuredData}
+>
+    <main id="main" class="post mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+        <article>
+            <header class="post-header">
+                <a href="/blog" class="back-link">← All writing</a>
+                <div class="hero-grid">
+                    <div>
+                        <p class="eyebrow">Project story · Zig · Native desktop</p><h1>
+                            Copy here.<br />Paste there<span class="text-rose-500">.</span>
+                        </h1><p class="subtitle">
+                            Building Clipboard Sync with an AI coding agent
+                        </p><p class="byline">
+                            By Daniel Cluff · <time datetime={project.published}
+                                >November 4, 2026</time
+                            >
+                        </p>
+                    </div>
+                    <div class="product-tile">
+                        <img
+                            src="/images/clipboard-sync/icon.png"
+                            alt="Clipboard Sync's tilted clipboard with three motion lines"
+                            width="512"
+                            height="512"
+                            fetchpriority="high"
+                        /><span>Clipboard Sync</span><span class="product-caption"
+                            >Your clipboard, across computers.</span
+                        >
+                    </div>
+                </div>
+                <p class="intro">
+                    I develop on a Mac, but testing across operating systems meant constantly moving
+                    files through Google Drive and notes through Google Keep. Clipboard Sync grew
+                    out of wanting that time back.
+                </p>
+            </header>
+
+            <section class="overview" aria-labelledby="overview-title">
+                <div class="overview-intro">
+                    <p class="eyebrow">The short version</p><h2 id="overview-title">
+                        A clipboard that follows me.
+                    </h2><p>
+                        I built a small clipboard-sharing app in Zig with an AI agent. Testing on my
+                        own computers exposed bugs and usability problems. I used those setbacks to
+                        improve my prompts, then brought a pair of agents to conduct code review and
+                        fix the findings.
+                    </p><p class="overview-hint">
+                        Start here, or jump to the part that interests you.
+                    </p>
+                </div>
+                <nav aria-label="Article sections">
+                    <ol>
+                        {
+                            sections.map((section, index) => (
+                                <li>
+                                    <a href={`#${section.id}`}>
+                                        <>
+                                            <span class="section-number">
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
+                                            <span>
+                                                <>
+                                                    <strong>{section.title}</strong>
+                                                    <span class="section-description">
+                                                        {section.text}
+                                                    </span>
+                                                </>
+                                            </span>
+                                            <span aria-hidden="true">↗</span>
+                                        </>
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </nav>
+            </section>
+
+            <div class="article-body">
+                <p class="editor-note">
+                    These prompts are from my development and learning chats, edited for clarity
+                    while preserving the requests. Expand a card to read the full prompt.
+                </p>
+                <section id="why">
+                    <p class="section-label">01 / The reason</p><h2>
+                        Moving files was slowing down testing.
+                    </h2>
+                    <p>
+                        One project needed frequent testing across several systems. Each iteration
+                        meant moving files to and from Google Drive and copying notes through Google
+                        Keep. Those repeated handoffs were taking enough time that I started looking
+                        for another solution.
+                    </p>
+                    <p>
+                        I looked at CrossPaste and Remote Clipboard. What mattered to me was an
+                        automatic workflow: copy text or a small file on one computer, then paste on
+                        another. I wanted a small app shaped around that interaction, with no
+                        separate send step.
+                    </p>
+                    <PromptExcerpt label="The starting point" prompt={prompts.startingPoint} />
+                </section>
+                <section id="scope">
+                    <p class="section-label">02 / Build, then test</p><h2>
+                        Prove the basic interaction.
+                    </h2>
+                    <p>
+                        I chose Zig for cross-platform builds and kept the scope small: automatic
+                        text and small-file transfers, device pairing, and ten recent copies in a
+                        tray menu.
+                    </p>
+                    <p id="pairing">
+                        Running it on my Mac and Windows machine exposed the gaps. Both could
+                        discover each other, but pairing failed. Later, only one side showed a
+                        paired device. Local history updated while the other computer received
+                        nothing.
+                    </p>
+                    <p>
+                        Reporting those specific observations helped the agent narrow down the
+                        failures. My acceptance test became simple: both computers must agree
+                        they're paired, and copying in either direction must work. A successful
+                        build alone couldn't establish that.
+                    </p>
+                </section>
+                <section id="polish">
+                    <p class="section-label">03 / Follow the friction</p><h2>
+                        Measure problems. Limit the fixes.
+                    </h2>
+                    <p id="delay">
+                        Once syncing worked, Windows-to-Mac copies sometimes took three seconds. I
+                        asked for timing logs instead of more UI. They showed the wait happened
+                        before sending; writing the Mac clipboard took milliseconds. That led to a
+                        fix for reconnecting after inactivity—and a test covering the pause between
+                        copies.
+                    </p>
+                    <p>
+                        Daily use guided the polish: shorter previews, six-digit pairing codes,
+                        clearer menu labels, and launching directly into the tray.
+                    </p>
+                    <p>
+                        VoiceInk also used the clipboard for dictation I didn't want to share. I set
+                        a limit on the solution:
+                    </p>
+                    <PromptExcerpt label="A boundary on extra work" prompt={prompts.voiceInk} />
+                    <p>
+                        VoiceInk already marked those automatic pastes, so we could skip them with a
+                        small change. Choosing what not to build was part of keeping the app useful.
+                    </p>
+                </section>
+                <section id="lessons">
+                    <p class="section-label">04 / Improve my prompting</p><h2>
+                        Could I have asked for this better?
+                    </h2>
+                    <p>
+                        Some bugs made me question my instructions. The app could display a pairing
+                        code while preventing the connection work needed to use it. Coming from web
+                        development, I wondered whether my unfamiliarity with desktop concurrency
+                        had caused the problem.
+                    </p>
+                    <p>I opened a separate learning chat to ask for feedback on my approach.</p>
+                    <PromptExcerpt label="Learning from the process" prompt={prompts.learning} />
+                    <PromptExcerpt
+                        label="My follow-up on desktop development"
+                        prompt={prompts.learningFollowup}
+                    />
+                    <p>
+                        The feedback separated implementation mistakes from opportunities to improve
+                        my prompts. What I'd called thread locking was work stopping while a window
+                        stayed open. I could ask for the required behavior without prescribing a
+                        threading solution.
+                    </p>
+                    <p>Three questions I'll carry into future projects:</p>
+                    <ul class="lesson-list">
+                        <li>
+                            <strong>What could stop the app making progress?</strong> Include open menus
+                            and dialogs.
+                        </li>
+                        <li>
+                            <strong>Which real-world scenarios will we test?</strong> Include idle periods,
+                            restarts, and failures.
+                        </li>
+                        <li>
+                            <strong>What has actually been verified?</strong> Distinguish compilation,
+                            automated tests, and use on real devices.
+                        </li>
+                    </ul>
+                    <p>
+                        I used the agent to examine my process as well as the code. The goal was
+                        better questions and clearer expectations, without needing to anticipate
+                        every technical bug.
+                    </p>
+                </section>
+                <section id="review">
+                    <p class="section-label">05 / Get another review</p><h2>
+                        Have another agent check the work.
+                    </h2>
+                    <p>
+                        I asked Astra to review code quality and security. It reproduced six issues
+                        that our existing tests hadn't caught:
+                    </p>
+                    <ol class="review-findings">
+                        <li><strong>Old messages could be accepted again.</strong></li>
+                        <li>
+                            <strong>A fake device announcement could interrupt syncing.</strong>
+                        </li>
+                        <li>
+                            <strong>Untrusted connections could crowd out real transfers.</strong>
+                        </li>
+                        <li><strong>A temporarily busy clipboard could lose an update.</strong></li>
+                        <li><strong>Offline devices couldn't always be forgotten.</strong></li>
+                        <li>
+                            <strong>Some valid filenames were mistaken for app commands.</strong>
+                        </li>
+                    </ol>
+                    <p>
+                        I then asked Claude to validate the findings and implement the fixes. Having
+                        a different agent check concrete findings caught real problems beyond my
+                        everyday testing. It was a useful review process, though not a formal
+                        security audit.
+                    </p>
+                </section>
+                <section id="downloads" class="downloads">
+                    <p class="section-label">06 / Try it</p><h2>
+                        Clipboard Sync {project.version}
+                    </h2>
+                    <p>
+                        Development builds. Install the same version on both computers and connect
+                        over your local network.
+                    </p>
+                    <div class="download-grid">
+                        <a href={project.mac} download data-astro-reload
+                            ><strong>Download for Mac <span aria-hidden="true">↓</span></strong
+                            ><span>Apple silicon · DMG disk image</span></a
+                        ><a href={project.windows} download data-astro-reload
+                            ><strong>Download for Windows <span aria-hidden="true">↓</span></strong
+                            ><span>x64 · Standalone EXE</span></a
+                        >
+                    </div>
+                    <p class="download-note">
+                        Mac: ad-hoc signed, not notarized. Windows: unsigned. Your OS may warn
+                        before opening. See <a href="https://support.apple.com/en-us/102445"
+                            >Apple's guidance on opening downloaded apps</a
+                        >.
+                    </p>
+                    <p>
+                        No rich text, folders, or multi-file copies. Linux support is in the source;
+                        these downloads are for Mac and Windows. See the repository for
+                        compatibility and troubleshooting.
+                    </p>
+                    <p>
+                        <a href="https://github.com/danielcluff/clipboard-sync"
+                            >Source code & documentation ↗</a
+                        >
+                        <span aria-hidden="true"> · </span>
+                        <a href={project.checksums} data-astro-reload>Download checksums</a>
+                    </p>
+                </section>
+            </div>
+        </article>
+    </main>
+</SiteLayout>
+<style>
+    .post {
+        padding-block: 3rem 6rem;
+    }
+    .back-link {
+        color: #a3a3a3;
+        font-size: 0.8rem;
+    }
+    .back-link:hover {
+        color: var(--color-rose-500);
+    }
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.85fr;
+        gap: 4rem;
+        align-items: center;
+        margin-top: 3.5rem;
+    }
+    .eyebrow,
+    .section-label {
+        font:
+            0.7rem/1.8 ui-monospace,
+            monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-sky-500);
+    }
+    h1 {
+        margin-block: 1.5rem;
+        font-size: clamp(3.75rem, 7.6vw, 7.5rem);
+        line-height: 0.98;
+        font-weight: 700;
+        letter-spacing: -0.07em;
+    }
+    .subtitle {
+        max-width: 30rem;
+        font-size: clamp(1.2rem, 2vw, 1.6rem);
+        line-height: 1.5;
+        color: #d4d4d4;
+    }
+    .byline {
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+        color: #a3a3a3;
+    }
+    .product-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1;
+        border-radius: 0.75rem;
+        background: #fafafa;
+        color: #171717;
+        padding: 1.5rem;
+    }
+    .product-tile img {
+        width: 72%;
+        height: auto;
+    }
+    .product-tile > span {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+    }
+    .product-tile .product-caption {
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: #525252;
+    }
+    .intro {
+        max-width: 48rem;
+        margin-block: 3rem 4rem;
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: #d4d4d4;
+    }
+    .overview {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 3.5rem;
+        padding: 2.5rem;
+        border: 1px solid #404040;
+        border-radius: 0.5rem;
+        background: #1c1c1c;
+    }
+    h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        color: #fafafa;
+    }
+    .overview h2 {
+        margin-block: 1rem 1.25rem;
+    }
+    .overview-intro > p:not(.eyebrow) {
+        color: #d4d4d4;
+        line-height: 1.8;
+        font-size: 0.95rem;
+    }
+    .overview-intro .overview-hint {
+        margin-top: 1.25rem;
+        color: #a3a3a3;
+        font-size: 0.8rem;
+    }
+    .overview li + li {
+        border-top: 1px solid #363636;
+    }
+    .overview li a {
+        display: grid;
+        grid-template-columns: 1.5rem 1fr 1rem;
+        gap: 0.75rem;
+        padding-block: 0.9rem;
+    }
+    .overview li:first-child a {
+        padding-top: 0;
+    }
+    .overview li a:hover strong {
+        color: var(--color-rose-500);
+    }
+    .section-number {
+        padding-top: 0.15rem;
+        font: 0.7rem/1.8 monospace;
+        color: var(--color-rose-500);
+    }
+    .overview strong {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .section-description {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.8rem;
+        line-height: 1.6;
+        color: #a3a3a3;
+    }
+    .article-body {
+        max-width: 48rem;
+        margin-inline: auto;
+    }
+    .article-body section {
+        margin-top: 4.5rem;
+        scroll-margin-top: 2.5rem;
+    }
+    .article-body .section-label {
+        margin-bottom: 0.8rem;
+        color: var(--color-rose-500);
+    }
+    .article-body h2 {
+        margin-bottom: 1.5rem;
+    }
+    .article-body p {
+        margin-block: 1.25rem;
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: #d4d4d4;
+    }
+    .lesson-list,
+    .review-findings {
+        margin-block: 1.5rem;
+        padding-left: 1.5rem;
+        color: #d4d4d4;
+        font-size: 1.05rem;
+        line-height: 1.85;
+    }
+    .lesson-list {
+        list-style: disc;
+    }
+    .review-findings {
+        list-style: decimal;
+    }
+    .lesson-list li,
+    .review-findings li {
+        padding-left: 0.4rem;
+        margin-block: 1rem;
+    }
+    .lesson-list strong,
+    .review-findings strong {
+        color: #fafafa;
+        font-weight: 600;
+    }
+    .article-body .editor-note {
+        margin-top: 3rem;
+        font-size: 0.8rem;
+        color: #a3a3a3;
+    }
+    .article-body a {
+        color: #fda4af;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .article-body a:hover {
+        color: #fff;
+    }
+    .downloads {
+        padding-top: 3rem;
+        border-top: 1px solid #404040;
+    }
+    .download-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-block: 2rem;
+    }
+    .download-grid a {
+        padding: 1.25rem;
+        border: 1px solid #505050;
+        border-radius: 0.4rem;
+        text-decoration: none;
+        color: #fafafa;
+        background: #252525;
+    }
+    .download-grid a:hover {
+        border-color: var(--color-sky-500);
+        background: #303030;
+    }
+    .download-grid strong {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+    }
+    .download-grid a > span {
+        display: block;
+        margin-top: 0.75rem;
+        font-size: 0.75rem;
+        color: #a3a3a3;
+    }
+    .article-body .download-note {
+        font-size: 0.85rem;
+        color: #a3a3a3;
+    }
+    @media (max-width: 850px) {
+        .hero-grid {
+            gap: 2rem;
+            grid-template-columns: 1.2fr 0.8fr;
+        }
+        .overview {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .product-tile {
+            padding: 1rem;
+        }
+        .product-tile > span {
+            font-size: 1.1rem;
+        }
+        .product-tile .product-caption {
+            font-size: 0.65rem;
+            text-align: center;
+        }
+    }
+    @media (max-width: 600px) {
+        .post {
+            padding-top: 2rem;
+        }
+        .hero-grid {
+            grid-template-columns: 1fr;
+            margin-top: 2rem;
+        }
+        .product-tile {
+            max-width: 20rem;
+            width: 100%;
+            justify-self: center;
+        }
+        .intro {
+            margin-block: 2rem 3rem;
+            font-size: 1.1rem;
+        }
+        .overview {
+            padding: 1.25rem;
+        }
+        .download-grid {
+            grid-template-columns: 1fr;
+        }
+        .article-body section {
+            margin-top: 3.5rem;
+        }
+    }
+</style>

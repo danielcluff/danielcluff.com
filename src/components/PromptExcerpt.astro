@@ -1,0 +1,31 @@
+---
+interface Props {
+    label: string;
+    prompt: string;
+}
+const { label, prompt } = Astro.props;
+---
+<details class="prompt-excerpt">
+    <summary>
+        <span class="prompt-heading"><span><span aria-hidden="true">›_</span> My prompt · {label}</span><span class="prompt-action"><span class="when-closed">Expand</span><span class="when-open">Collapse</span><span aria-hidden="true" class="chevron">⌄</span></span></span>
+        <span class="prompt-preview">{prompt}</span>
+    </summary>
+    <div class="prompt-full">{prompt}</div>
+</details>
+<style>
+    .prompt-excerpt { margin-block: 1.75rem; border: 1px solid #414141; border-radius: 0.5rem; background: #1d1d1d; overflow: hidden; }
+    summary { padding: 1rem 1.25rem; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid var(--color-sky-500); outline-offset: -3px; }
+    summary:hover { background: #242424; }
+    .prompt-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #a3a3a3; font: 0.7rem/1.6 monospace; }
+    .prompt-heading > span:first-child > span { margin-right: 0.5rem; color: var(--color-sky-500); }
+    .prompt-action { display: flex; align-items: center; gap: 0.5rem; color: #fafafa; flex-shrink: 0; }
+    .chevron { font-size: 1.1rem; }
+    .prompt-preview, .prompt-full { color: #dedede; font: 0.875rem/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    .prompt-preview { margin-top: 0.75rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .prompt-full { padding: 1.25rem; border-top: 1px solid #414141; white-space: pre-wrap; }
+    .when-open, details[open] .when-closed, details[open] .prompt-preview { display: none; }
+    details[open] .when-open { display: inline; }
+    details[open] .chevron { transform: rotate(180deg); }
+</style>

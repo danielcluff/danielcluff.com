@@ -4,16 +4,52 @@ import { ClientRouter } from "astro:transitions";
 interface Props {
     title: string;
     bgColor?: string;
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    article?: { published: string; modified: string };
+    structuredData?: Record<string, unknown>;
 }
 import "../style.css";
-const { title, bgColor } = Astro.props;
+const {
+    title, bgColor,
+    description = "Daniel Cluff is a software developer building thoughtful interfaces and useful software. Explore projects, writing, and presentations.",
+    image, imageAlt, article, structuredData,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", Astro.site ?? "https://danielcluff.com");
+const imageUrl = image ? new URL(image, canonical.origin).href : undefined;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="dark" class={bgColor || ""}>
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content="Astro description" />
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:site_name" content="Daniel Cluff" />
+        <meta property="og:type" content={article ? "article" : "website"} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        {imageUrl && <>
+            <meta property="og:image" content={imageUrl} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+            <meta property="og:image:type" content="image/png" />
+            <meta property="og:image:alt" content={imageAlt ?? title} />
+            <meta name="twitter:image" content={imageUrl} />
+            <meta name="twitter:image:alt" content={imageAlt ?? title} />
+        </>}
+        {article && <>
+            <meta name="author" content="Daniel Cluff" />
+            <meta property="article:author" content="https://danielcluff.com" />
+            <meta property="article:published_time" content={article.published} />
+            <meta property="article:modified_time" content={article.modified} />
+        </>}
+        {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />

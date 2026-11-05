@@ -1,0 +1,47 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ArrowIcon from "../../components/ArrowIcon.astro";
+import { clipboardSync as post } from "../../data/clipboard-sync";
+---
+
+<SiteLayout
+    title="Blog | Daniel Cluff"
+    description="Notes on building useful software: project stories, decisions, and lessons from hands-on development."
+>
+    <main id="main" class="mx-auto max-w-[1440px] px-6 py-16 sm:px-10 md:py-24 lg:px-16">
+        <p class="mb-6 font-mono text-xs uppercase tracking-[0.18em] text-sky-500">
+            Notes from building
+        </p>
+        <h1 class="text-6xl font-bold tracking-[-0.06em] md:text-8xl">
+            Blog<span class="text-rose-500">.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-xl leading-relaxed text-neutral-300">
+            The ideas, decisions, and small details behind the software I make.
+        </p>
+        <article
+            class="mt-16 grid items-center gap-8 border-t border-white/15 py-10 md:grid-cols-[0.8fr_1fr] lg:gap-16"
+        >
+            <a href={post.href} tabindex="-1" aria-hidden="true"
+                ><img
+                    src={post.image}
+                    alt=""
+                    width="1200"
+                    height="630"
+                    class="w-full rounded-lg"
+                /></a
+            >
+            <div>
+                <p class="font-mono text-xs text-neutral-400">
+                    <time datetime={post.published}>November 4, 2026</time> · Project story
+                </p><h2
+                    class="mt-5 text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl"
+                >
+                    <a href={post.href} class="hover:text-rose-500">{post.title}</a>
+                </h2><p class="mt-5 leading-7 text-neutral-300">{post.description}</p><a
+                    href={post.href}
+                    class="mt-6 inline-flex items-center gap-3 text-sm text-rose-500"
+                    >Read the story <ArrowIcon /></a>
+            </div>
+        </article>
+    </main>
+</SiteLayout>

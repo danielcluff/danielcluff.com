@@ -8,6 +8,7 @@ const { tone = "dark" } = Astro.props;
             <a href="/" aria-label="Daniel Cluff home" class="text-3xl font-black tracking-[-0.09em]">dc<span class="text-rose-500">.</span></a>
             <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-7 gap-y-3 text-xs font-semibold md:text-sm">
                 <a class="nav-link" href={Astro.url.pathname === "/" ? "#work" : "/#work"}>Work</a>
+                <a class="nav-link" href="/blog">Blog</a>
                 <a class="nav-link" href="/presentations">Presentations</a>
                 <a class="nav-link" href="/daniel-cluff-resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <ArrowIcon class="relative -top-[1px] size-4" /></a>
             </nav>
