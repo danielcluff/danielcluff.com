@@ -5,8 +5,8 @@ export const clipboardSync = {
     published: "2026-11-04",
     image: "/images/clipboard-sync/social.png",
     imageAlt: "Clipboard Sync — automatic clipboard sharing over your local network, with a dark clipboard and motion lines on a white background",
-    version: "0.2.9",
-    mac: "/downloads/clipboard-sync/0.2.9/clipboard-sync-0.2.9-macos-arm64.dmg",
-    checksums: "/downloads/clipboard-sync/0.2.9/SHA256SUMS.txt",
-    windows: "/downloads/clipboard-sync/0.2.9/clipboard-sync-0.2.9-windows-x64.exe",
+    version: "0.2.10",
+    mac: "/downloads/clipboard-sync/0.2.10/clipboard-sync-0.2.10-macos-arm64.dmg",
+    checksums: "/downloads/clipboard-sync/0.2.10/SHA256SUMS.txt",
+    windows: "/downloads/clipboard-sync/0.2.10/clipboard-sync-0.2.10-windows-x64.exe",
 };

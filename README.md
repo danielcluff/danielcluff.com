@@ -20,7 +20,7 @@ sharing image featuring the app icon. Shared layouts emit canonical URLs, Open
 Graph and Twitter metadata; the article also emits BlogPosting JSON-LD.
 `/sitemap.xml` discovers Astro page routes at build time.
 
-Version 0.2.9 binaries are checked into `public/downloads/clipboard-sync/0.2.9/`:
+Version 0.2.10 binaries are checked into `public/downloads/clipboard-sync/0.2.10/`:
 
 - macOS Apple silicon: compressed, read-only DMG containing the complete ad-hoc-signed
   `.app` and an Applications shortcut, arranged for drag-and-drop installation.
