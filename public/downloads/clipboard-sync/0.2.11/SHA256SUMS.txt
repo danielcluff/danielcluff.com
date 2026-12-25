@@ -1,0 +1,2 @@
+7fcf34ff68f941eafa512829453fd32a5838da467dc615a29ffedaaabd237f2c  clipboard-sync-0.2.11-macos-arm64.dmg
+0e5c7dab1a05249f0c0a612a66d8121bd70b03488412175489592b800419b94c  clipboard-sync-0.2.11-windows-x64.exe
