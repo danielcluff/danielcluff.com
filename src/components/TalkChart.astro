@@ -1,0 +1,127 @@
+---
+import charts from "../data/talk-to-me-charts.json";
+interface Props {
+    name: keyof typeof charts;
+}
+const { name } = Astro.props;
+const { title, chip, note, columns, groups } = charts[name];
+const full = name === "overview";
+const changes = full || name === "launch";
+const label = full ? "All the numbers" : title;
+---
+<figure aria-label={label}>
+    <div class="wrap">
+        <div class="head">
+            <div class="heading"><strong>{label}</strong><span>Apple {chip}</span></div>
+            {changes && <label><input type="checkbox" /> Show changes</label>}
+        </div>
+        {changes && <p class="compare-note">Percentages compare each build with the column on its left.</p>}
+        <div class="frame">
+            <table aria-label={label}>
+                <thead>
+                    <tr>
+                        <th scope="col">Metric</th>
+                        {columns.map(col => <th scope="col"><span class="key">{col}</span></th>)}
+                    </tr>
+                </thead>
+                {groups.map(({ label, rows }) => (
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" colspan="4" class="group">{label}</th>
+                        </tr>
+                        {rows.map(({ label, cells }) => (
+                            <tr>
+                                <th scope="row">{label}</th>
+                                {cells.map(({number,unit,percent,change},i) => (
+                                    <td>
+                                        <div class="reading">
+                                            <span>{number}{unit && <span class="unit">{unit === "×" ? unit : " " + unit}</span>}</span>
+                                            <span class="bar" aria-hidden="true"><i style={{width: percent+"%"}} /></span>
+                                        </div>
+                                        {changes && <span class="delta">{i === 0 ? "Base" : change}</span>}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                ))}
+            </table>
+        </div>
+        <figcaption>{note}</figcaption>
+    </div>
+</figure>
+<style>
+    figure { margin: 0; container-type: inline-size; }
+    .wrap { --rail: #303036; --rule: #29292e; color: #eeeef2; }
+    .head, .heading { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+    .head { margin-bottom: 1rem; line-height: 1.25; }
+    .head strong { font-size: clamp(1rem, 3.3cqi, 1.35rem); font-weight: 600; letter-spacing: -.035em; }
+    .heading { justify-content: flex-start; }
+    .heading span { color: #aaaab2; white-space: nowrap; font-size: .83rem; }
+    .heading span::before { content: "·"; margin-right: .65rem; }
+    .frame { background: #101012; border-radius: 1rem; overflow: clip; border: 1px solid #323236; }
+    table { border-spacing: 0; border-collapse: collapse; table-layout: fixed; font-size: clamp(.86rem, 2.15cqi, 1rem); width: 100%; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    th, td { font-weight: 400; text-align: right; padding: .93rem 1.3cqi; }
+    th:first-child { text-align: left; width: 29%; padding-left: 2.55cqi; }
+    th:last-child, td:last-child { padding-right: 2.55cqi; }
+    thead { position: sticky; z-index: 1; top: 0; background: #101012; }
+    thead th { color: #d2d2da; padding-block: 1.1rem; font-size: .94em; }
+    thead th:not(:first-child) { text-align: center; }
+    thead th:first-child { color: #b4b4bd; }
+    tr > :nth-child(2) { --tone: #92939f; color: #b3b3bd; }
+    tr > :nth-child(3) { --tone: #61c7fc; }
+    tr > :nth-child(4) { --tone: #ff5160; }
+    .key { display: inline-flex; gap: .48em; align-items: center; white-space: nowrap; }
+    .key::before { content: ""; width: .53em; aspect-ratio: 1; border-radius: 50%; background: var(--tone); }
+    tbody tr { border-top: 1px solid var(--rule); }
+    tbody tr:hover { background-color: #18181c; }
+    .group { color: #acacb6; background-color: #1a1a1e; padding-block: .58rem; font-size: .73em; font-weight: 500; text-transform: uppercase; letter-spacing: .085em; }
+    td:not(:nth-child(2)) { font-weight: 550; }
+    .reading { display: flex; align-items: center; justify-content: flex-end; gap: 1.35cqi; white-space: nowrap; }
+    .unit { font-size: .9em; }
+    .bar, .bar i { display: block; border-radius: 1rem; height: .32rem; }
+    .bar { width: 7.6cqi; flex-shrink: 0; background: var(--rail); }
+    .bar i { background: var(--tone); }
+    .delta, .compare-note { display: none; }
+    .delta { font-size: .84em; color: #c9c9d1; padding-top: .46rem; font-weight: 400; }
+    .wrap:has(input:checked) :is(.delta, .compare-note) { display: block; }
+    .compare-note { font-size: .85rem; color: #b3b3bd; margin: -.36rem 0 .88rem; }
+    label { display: inline-flex; flex-shrink: 0; gap: .52rem; align-items: center; cursor: pointer; font-size: .83rem; color: #c8c8cf; }
+    input { appearance: none; width: 2.18em; height: 1.22em; background: #44444c; border-radius: 1em; cursor: pointer; }
+    input::before { content: ""; display: block; background: #f1f1f5; width: .92em; height: .92em; margin: .15em; border-radius: 1em; }
+    input:checked { background: #147ab1; }
+    input:checked::before { transform: translateX(.96em); }
+    input:focus-visible { outline: .12rem solid #9bdaff; outline-offset: .2rem; }
+    figcaption { color: #bdbdc7; margin-top: .85rem; font-size: .9rem; line-height: 1.5; }
+    .heading strong { text-wrap: balance; }
+    label:hover { color: white; text-decoration: underline; text-underline-offset: .23rem; }
+    @container (width < 635px) {
+        th,td { padding-block: .74rem; }
+        table { font-size: clamp(.75rem, 3.84cqi, .98rem); }
+        .reading { flex-direction: column; gap: .4rem; align-items: flex-end; }
+        .bar { width: 18.2cqi; height: .24rem; }
+        .bar i { height: 100%; }
+        .delta { padding-top: .2rem; }
+        .group { letter-spacing: .045em; font-size: .8em; }
+        thead th { font-size: .92em; padding-block: .88rem; }
+        .heading span, label { font-size: .8rem; }
+        .heading { flex-wrap: wrap; justify-content: flex-start; gap: .25rem; }
+        .heading span { flex-basis: 100%; }
+        .heading span::before { content: none; }
+        thead th:not(:first-child) { text-align: right; }
+        .head { margin-bottom: .72rem; }
+        .key::before { content: none; }
+        .key { display: inline; white-space: normal; color: var(--tone); }
+        tr > :nth-child(2) .key { color: #b3b3bd; }
+        tr > :nth-child(4) .key { color: #ff7380; }
+        th:first-child { width: 30%; }
+    }
+    @container (width < 355px) {
+        table { font-size: clamp(.67rem, 3.84cqi, .85rem); }
+        th,td { padding-inline: .75cqi; }
+        th:first-child { width: 28%; }
+        .group { font-size: .85em; }
+        .unit { font-size: .84em; }
+        label { font-size: .76rem; }
+    }
+</style>

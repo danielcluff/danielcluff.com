@@ -1,0 +1,153 @@
+---
+import Post from "../../layouts/TalkToMePost.astro";
+import Chart from "../../components/TalkChart.astro";
+import { benchmarking } from "../../data/talk-to-me";
+
+const sections = [
+    { id: "first-test", label: "The first test", detail: "Where did 31 seconds go?" },
+    { id: "engine", label: "Optimizing Kokoro", detail: "The changes to the CPU and GPU code." },
+    { id: "mac", label: "The Blood rewrite", detail: "What changed and what stayed native." },
+    { id: "speech", label: "Speech performance", detail: "Three builds reading the same four files." },
+    { id: "memory", label: "The trade-offs", detail: "Launch time, memory and app size." },
+];
+---
+<Post post={benchmarking} sections={sections}
+    summary="Most of the time went into generating the waveform. Tuning that code made speech synthesis 3.91× faster on my M4 Air while we were still using Zig. Blood cut launch time by 57% and used more memory.">
+    <Fragment slot="lede">How much difference would switching from Zig and Swift to Blood make to a small Mac app that reads text aloud?</Fragment>
+    <Chart slot="art" name="launch" />
+
+    <section id="first-test">
+        <p class="section-label">01 / The first test</p>
+        <h2>Where did 31 seconds go?</h2>
+        <p>
+            I chose Zig for Talk to Me because it’s low-level and has a reputation for speed.
+            Swift handled the Mac interface. After seeing <a href="https://anoma.ly/hex/blood/">Hex’s results</a> with <a href="https://github.com/anomalyco/blood">Blood</a>, I wanted to see how it compared with Zig.
+        </p>
+        <p>
+            I gave the agents instructions. They wrote both versions, and I barely
+            looked at the code. I didn’t need to learn either language’s syntax.
+        </p>
+        <p>
+            I had the agents send the same 154 words to Kokoro from Zig and Blood.
+            Both took about 31 seconds. Zig spent just <strong>19 microseconds</strong> preparing
+            the text. I asked the agents to time the work inside Kokoro.
+        </p>
+    </section>
+
+    <section id="engine">
+        <p class="section-label">02 / Optimizing Kokoro</p>
+        <h2>223 seconds in the vocoder</h2>
+        <p>
+            On the longest M1 test, the vocoder spent 223 of 226 seconds turning
+            model predictions into a waveform. That’s where the agents focused.
+        </p>
+        <ul>
+            <li><strong>Memory copies.</strong> With one item per batch, the data was already
+                in the right order. Skipping a redundant copy in <code>ggml_conv_1d</code> saved
+                about 69 full-array copies per chunk of speech.</li>
+            <li><strong>GPU work.</strong> The Metal kernel for transposed convolution went
+                from one thread per group to 32 × 4. That let adjacent threads read
+                neighboring values. Four normalization steps also became one GPU pass.</li>
+            <li><strong>CPU work.</strong> Caching model weights avoided repeated reads.
+                NEON instructions let the CPU process four matrix rows at once
+                when predicting rhythm and pitch.</li>
+        </ul>
+        <Chart name="synthesis-m1" />
+        <p>
+            The vocoder took <strong>36.51 seconds</strong> after those changes. Across all
+            four files the Zig benchmark ran 5.71× faster. The Blood column here is
+            an early benchmark using the same optimized engine.
+        </p>
+    </section>
+
+    <section id="mac">
+        <p class="section-label">03 / The Blood rewrite</p>
+        <h2>What the agents rewrote</h2>
+        <p>
+            The first Blood interface still called the Zig core. I asked the agents
+            to replace that too. The Mac interface, command-line tool, local server,
+            Markdown processing and playback queue now run in Blood.
+        </p>
+        <p>
+            Both optimized builds use the same C and C++ speech engine, Metal
+            shaders and native audio output. The app still calls macOS for shortcuts
+            and Finder integration.
+        </p>
+    </section>
+
+    <section id="speech">
+        <p class="section-label">04 / Speech performance</p>
+        <h2>Ten minutes of audio from 133 chunks</h2>
+        <p>
+            On my M4 Air, the original Zig build took <strong>262.63 seconds</strong>.
+            Optimizing Kokoro brought that down to <strong>67.10 seconds</strong> in Zig.
+            Blood took <strong>71.35 seconds</strong>. The longest file alone accounted
+            for more than the gap between the optimized builds.
+        </p>
+        <Chart name="synthesis-m4" />
+        <p>
+            In a separate test with more repetitions, Zig took 59.00 seconds and Blood
+            took 58.74. The order flipped. I couldn’t measure a consistent speech
+            advantage for either language.
+        </p>
+        <details class="method">
+            <summary>Test conditions and the earlier 6.22× result</summary>
+            <p>
+                The M4 Air had 16 GB of memory and ran macOS 15.7.7 on battery.
+                Each benchmark loaded Kokoro-82M, warmed up with “Hello.” and
+                generated audio without playing it. All three used the same 133 text
+                chunks, voice <code>af_heart</code>, speed 1 and seed 42.
+            </p>
+            <p>
+                The agents rotated the order of the builds, took the median of three
+                runs for each short file and ran each long file once. The totals
+                use unrounded times. The first chunk is the first playable audio
+                from the 43-word file with the model warm.
+            </p>
+            <p>
+                An earlier M4 test allowed 75 seconds between builds. Zig went from
+                261.86 to 42.11 seconds, a 6.22× speedup. The three-way run here
+                had no cooldowns. In the separate paired test, Blood took 33.34 to
+                42.05 seconds on the longest file alone.
+            </p>
+            <p>
+                The Blood benchmark uses a simpler Markdown parser than the app.
+                Its text preparation time tells us little about the full parser.
+            </p>
+        </details>
+    </section>
+
+    <section id="memory">
+        <p class="section-label">05 / The trade-offs</p>
+        <h2>A quicker launch and more idle memory</h2>
+        <p>
+            Compared with optimized Zig and Swift, Blood cut launch time from
+            188 to 80 ms and bundle size by 9.4%. It used 7.1 MiB more in the menu
+            bar and 24.9 MiB more with the Models window open. The Blood window was larger.
+        </p>
+        <Chart name="overview" />
+        <p class="measurement">
+            Launch ends when the local server answers. Memory is the whole app’s
+            physical footprint with the model unloaded. The original app was measured
+            earlier on the same Mac. Speech ran in a separate benchmark process.
+        </p>
+        <p>
+            Blood put the interface and core in one language. I can’t say which was
+            easier to write by hand. What made the biggest difference was asking
+            the agents to time each stage of synthesis. That’s how we found the
+            223 seconds in the vocoder.
+        </p>
+    </section>
+</Post>
+
+<style>
+    ul { margin-block: 1rem 1.65rem; padding-left: 1.35rem; list-style: disc; color: #d4d4d4; font-size: 1.08rem; line-height: 1.7; }
+    li + li { margin-top: .85rem; }
+    li::marker { color: var(--color-sky-400); }
+    li strong { color: white; }
+    .method { margin-top: 1.5rem; padding: 1rem 1.2rem; border: 1px solid #414141; border-radius: .5rem; background: #1d1d1d; }
+    summary { cursor: pointer; font-weight: 600; }
+    summary::marker { color: var(--color-sky-400); }
+    summary:hover { color: var(--color-rose-400); }
+    #memory .measurement { color: #aaaab2; font-size: .92rem; line-height: 1.6; }
+</style>

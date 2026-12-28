@@ -1,0 +1,144 @@
+---
+import Post from "../../layouts/TalkToMePost.astro";
+import PromptExcerpt from "../../components/PromptExcerpt.astro";
+import { building } from "../../data/talk-to-me";
+
+const sections = [
+    { id: "why", label: "The other half of dictation", detail: "What I wanted to happen when an agent finished." },
+    { id: "experiment", label: "One sentence first", detail: "The test I wanted before building a Mac app." },
+    { id: "queue", label: "Two agents, one voice", detail: "Who gets to interrupt whom?" },
+    { id: "skip", label: "A slow skip button", detail: "How shorter chunks cut the wait." },
+    { id: "titles", label: "Talking too soon", detail: "The hidden replies I could hear." },
+    { id: "briefings", label: "Want the full report?", detail: "When I want a summary and when I want every word." },
+];
+
+const prompts = {
+    plan: `I want to plan a new application that uses text-to-speech models for several different programs. I have two projects in mind as references. The first is saghul’s local-tts on GitHub, which does something similar in Python. The other is my Kokoro Reader project. I think it uses llama.cpp, and we can probably borrow from it.
+
+I’d like to design this for the Mac and use Zig. I want to target Apple silicon exclusively and use Metal to run the models on the GPU.
+
+I’m going to describe the experience I want first, and that should help us figure out what the API needs to look like.
+
+Right now I use speech-to-text to interact with a lot of programs. Their output is all text, and I’d like to have it spoken to me. That will probably involve plugins for Claude, OpenCode, ChatGPT and Herdr. They could send the output to an MCP server or another server listening for text. Whenever they finish a job and give me their response, I’d like to hear it. Maybe we could add a browser plugin too. Kokoro Reader already has a Chrome extension that we could modify.
+
+I’d also like to load or stream a file by right-clicking it and sending it to the app. I want to be able to select some text and press a hotkey to read it. Maybe the same hotkey could work for files as well. Markdown and plain text are all I want to support for now.
+
+I’d like an icon in the menu bar with a few options when I click it, and a separate window for settings.
+
+Like local-tts, I’d like to support a handful of models. Let me choose and download them in Settings. The app should start without any models downloaded. For now, we can recommend Kokoro.
+
+I’d also like to choose the voice. I only care about English for now. Take a look at VoiceInk for the settings layout. It’s what I’m using for speech-to-text.`,
+    queue: `Let’s go with a single queue for browser playback too. For agent replies, read the whole reply and skip the code blocks. If several agents finish at once, queue them.
+
+I’d like to keep Space free of global hotkeys. I was thinking we could use R, maybe Shift–Option–R by default, to read a selection.
+
+For the command-line tool, I think “talk” is a bit too generic. Let’s call it “talktome.”`,
+    skip: `Let’s address the lag when I skip or interrupt. Do you see a reason why we shouldn’t do both shorter chunks and a cancellation check? I’ve installed Xcode, so we can start on phase two after that.`,
+    titles: `ChatGPT wants to talk at the start of a prompt. I’ll give it a task and it sounds like it’s summarizing the initial work it’s doing on the project. Maybe we’ll want that as an option, but can I turn it off so I only hear the agent’s final response?`,
+    briefing: `I’d like to add another phase at the end. I have an idea for using one agent to manage all the different chats.
+
+When the agents report completed work, each response is generally several paragraphs long. I’d like to have one agent interact directly with Talk to Me. All the other agents’ reports would go to it. It would act as an aggregator, look at each response as it comes in, summarize it and have the summary read to me.
+
+What would be extra nice is if, after it reads the summary, it asks, “Would you like to hear the entire report?” Then it could listen for a second. I could say yes, say no or just ignore it. If I say yes, read the entire report the agent submitted.`,
+};
+---
+<Post post={building} sections={sections}
+    summary="I directed coding agents to build a local Mac reader. The main design questions were which replies to read, when to interrupt and when to summarize.">
+    <Fragment slot="lede">I could give a coding agent a job without touching my keyboard. To find out how it went, I still had to go back and read the chat.</Fragment>
+    <img slot="art" src="/images/talk-to-me/story.png" alt="A command prompt and a sound wave in overlapping speech bubbles"
+        width="1160" height="1160" fetchpriority="high" class="w-full rounded-xl" />
+
+    <p class="note">I’ve lightly edited my dictated prompts for clarity. Expand any prompt to read it.</p>
+
+    <section id="why">
+        <p class="section-label">01 / The other half of dictation</p>
+        <h2>I was already talking to my Mac.</h2>
+        <p>
+            I dictated prompts with VoiceInk. By the time Claude or Codex finished,
+            I was usually doing something else. I wanted to hear the reply.
+        </p>
+        <p>
+            I gave Claude two starting points. My Kokoro Reader extension already read
+            web pages aloud, and <a href="https://github.com/saghul/local-tts">local-tts</a> showed
+            how an agent could send text to a local voice.
+        </p>
+        <PromptExcerpt label="The original plan" prompt={prompts.plan} />
+    </section>
+
+    <section id="experiment">
+        <p class="section-label">02 / One sentence first</p>
+        <h2>Could Kokoro keep up?</h2>
+        <p>
+            I asked the agents to start with a WAV file. On my M4 Air, Kokoro generated <strong>7.3 seconds of speech in 2.68 seconds</strong>. That left time to prepare
+            the next sentence during playback.
+        </p>
+        <p>
+            The first model load took up to 14 seconds because the app compiled Metal
+            shaders on demand. The agents moved compilation into the build. The next
+            fresh build loaded in 0.94 seconds.
+        </p>
+        <p>
+            The first Mac version used Zig for the queue, text processing and playback,
+            Swift for the interface, and llama.cpp to run Kokoro locally.
+        </p>
+    </section>
+
+    <section id="queue">
+        <p class="section-label">03 / Two agents, one voice</p>
+        <h2>Who gets to interrupt?</h2>
+        <p>
+            Agent replies wait in one queue. When I select text and press <kbd>⌥ ⇧ R</kbd>,
+            it interrupts the queue. In Finder, the same shortcut reads the selected file.
+        </p>
+        <PromptExcerpt label="Playback and shortcuts" prompt={prompts.queue} />
+    </section>
+
+    <section id="skip">
+        <p class="section-label">04 / A slow skip button</p>
+        <h2>Skip could take four seconds.</h2>
+        <p>
+            The app could only check for a cancellation between calls to the speech
+            engine. One long sentence could tie it up for several seconds.
+        </p>
+        <PromptExcerpt label="Skipping ahead" prompt={prompts.skip} />
+        <p>
+            The agents split long sentences at commas and other natural breaks.
+            Across 12 interruptions, the median wait fell from <strong>1.76 seconds to one
+            second</strong>. The longest wait fell from 4.51 to 2.39 seconds.
+        </p>
+    </section>
+
+    <section id="titles">
+        <p class="section-label">05 / Talking too soon</p>
+        <h2>My Mac was reading the chat title.</h2>
+        <p>
+            Sometimes Codex seemed to answer as soon as I gave it a task.
+            The app had picked up a separate turn that named the conversation.
+        </p>
+        <PromptExcerpt label="Waiting for the final reply" prompt={prompts.titles} />
+        <p>
+            Titles and final replies triggered the same <code>agent-turn-complete</code> event.
+            The playback history also turned up subagent replies and internal reviews.
+            I had the agents filter all three at the Codex hook.
+        </p>
+    </section>
+
+    <section id="briefings">
+        <p class="section-label">06 / Briefings</p>
+        <h2>“Want the full report?”</h2>
+        <p>
+            When several agents finished at once, I mostly wanted to know whether any
+            of them needed me. I asked for a short briefing with the option to hear the rest.
+        </p>
+        <PromptExcerpt label="The idea for briefings" prompt={prompts.briefing} />
+        <p>
+            Speech runs locally. For optional summaries I can use a local model or send
+            the reply to a service I choose. If I select a file, the app reads it in full
+            and announces “End of document.”
+        </p>
+    </section>
+</Post>
+<style>
+    .note { margin-top: 2.5rem; color: #aaa; font-size: .85rem; line-height: 1.7; }
+    kbd { white-space: nowrap; font: .95em ui-monospace, monospace; color: white; }
+</style>

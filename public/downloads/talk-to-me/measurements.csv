@@ -1,0 +1,759 @@
+experiment,chip,test,implementation,words,statistic,metric,unit,value
+early comparison,,driver,Zig,154,median of 3,synthesis,ms,30763.5
+early comparison,,driver,Zig,154,single,text_preparation,us,19.3
+early comparison,,driver,Blood,154,median of 3,synthesis,ms,30849
+early comparison,,driver,Blood,154,single,text_preparation,us,12
+earlier engine tuning,M1,driver,Zig original,43,median of 3,synthesis,ms,9248.8
+earlier engine tuning,M1,driver,Zig original,43,median of 3,first_chunk,ms,1069.8
+earlier engine tuning,M1,driver,Zig original,43,median of 3,audio,s,15.325
+earlier engine tuning,M1,driver,Zig original,43,median of 3,prompt,ms,129.7
+earlier engine tuning,M1,driver,Zig original,43,median of 3,vocoder,ms,9118.8
+earlier engine tuning,M1,driver,Zig original,154,single,synthesis,ms,35100.3
+earlier engine tuning,M1,driver,Zig original,154,single,first_chunk,ms,1141.6
+earlier engine tuning,M1,driver,Zig original,154,single,audio,s,58.45
+earlier engine tuning,M1,driver,Zig original,154,single,prompt,ms,433.2
+earlier engine tuning,M1,driver,Zig original,154,single,vocoder,ms,34666.4
+earlier engine tuning,M1,driver,Zig original,457,single,synthesis,ms,103417.8
+earlier engine tuning,M1,driver,Zig original,457,single,first_chunk,ms,1083.5
+earlier engine tuning,M1,driver,Zig original,457,single,audio,s,172.625
+earlier engine tuning,M1,driver,Zig original,457,single,prompt,ms,1229.2
+earlier engine tuning,M1,driver,Zig original,457,single,vocoder,ms,102186.1
+earlier engine tuning,M1,driver,Zig original,1012,single,synthesis,ms,226289.8
+earlier engine tuning,M1,driver,Zig original,1012,single,first_chunk,ms,1148.5
+earlier engine tuning,M1,driver,Zig original,1012,single,audio,s,377.6
+earlier engine tuning,M1,driver,Zig original,1012,single,prompt,ms,2788.1
+earlier engine tuning,M1,driver,Zig original,1012,single,vocoder,ms,223507.5
+earlier engine tuning,M1,driver,Zig original,,four documents,synthesis_total,s,374.0567
+earlier engine tuning,M1,driver,Zig original,,four documents,throughput,audio_s_per_s,1.668196
+earlier engine tuning,M1,driver,Zig optimized,43,median of 3,synthesis,ms,1661.8
+earlier engine tuning,M1,driver,Zig optimized,43,median of 3,first_chunk,ms,180.6
+earlier engine tuning,M1,driver,Zig optimized,43,median of 3,audio,s,15.325
+earlier engine tuning,M1,driver,Zig optimized,43,median of 3,prompt,ms,116.2
+earlier engine tuning,M1,driver,Zig optimized,43,median of 3,vocoder,ms,1542.3
+earlier engine tuning,M1,driver,Zig optimized,154,single,synthesis,ms,6191
+earlier engine tuning,M1,driver,Zig optimized,154,single,first_chunk,ms,188.9
+earlier engine tuning,M1,driver,Zig optimized,154,single,audio,s,58.45
+earlier engine tuning,M1,driver,Zig optimized,154,single,prompt,ms,476.1
+earlier engine tuning,M1,driver,Zig optimized,154,single,vocoder,ms,5714.6
+earlier engine tuning,M1,driver,Zig optimized,457,single,synthesis,ms,17977.7
+earlier engine tuning,M1,driver,Zig optimized,457,single,first_chunk,ms,184.9
+earlier engine tuning,M1,driver,Zig optimized,457,single,audio,s,172.625
+earlier engine tuning,M1,driver,Zig optimized,457,single,prompt,ms,1364.9
+earlier engine tuning,M1,driver,Zig optimized,457,single,vocoder,ms,16611.7
+earlier engine tuning,M1,driver,Zig optimized,1012,single,synthesis,ms,39687.2
+earlier engine tuning,M1,driver,Zig optimized,1012,single,first_chunk,ms,220.8
+earlier engine tuning,M1,driver,Zig optimized,1012,single,audio,s,377.6
+earlier engine tuning,M1,driver,Zig optimized,1012,single,prompt,ms,3178.7
+earlier engine tuning,M1,driver,Zig optimized,1012,single,vocoder,ms,36507.2
+earlier engine tuning,M1,driver,Zig optimized,,four documents,synthesis_total,s,65.5177
+earlier engine tuning,M1,driver,Zig optimized,,four documents,throughput,audio_s_per_s,9.524144
+earlier engine tuning,M1,driver,Blood driver,43,median of 3,synthesis,ms,1597
+earlier engine tuning,M1,driver,Blood driver,43,median of 3,first_chunk,ms,175
+earlier engine tuning,M1,driver,Blood driver,43,median of 3,audio,s,15.325
+earlier engine tuning,M1,driver,Blood driver,43,median of 3,prompt,ms,118
+earlier engine tuning,M1,driver,Blood driver,43,median of 3,vocoder,ms,1475
+earlier engine tuning,M1,driver,Blood driver,154,single,synthesis,ms,5995
+earlier engine tuning,M1,driver,Blood driver,154,single,first_chunk,ms,184
+earlier engine tuning,M1,driver,Blood driver,154,single,audio,s,58.45
+earlier engine tuning,M1,driver,Blood driver,154,single,prompt,ms,482
+earlier engine tuning,M1,driver,Blood driver,154,single,vocoder,ms,5500
+earlier engine tuning,M1,driver,Blood driver,457,single,synthesis,ms,17438
+earlier engine tuning,M1,driver,Blood driver,457,single,first_chunk,ms,185
+earlier engine tuning,M1,driver,Blood driver,457,single,audio,s,172.625
+earlier engine tuning,M1,driver,Blood driver,457,single,prompt,ms,1309
+earlier engine tuning,M1,driver,Blood driver,457,single,vocoder,ms,16091
+earlier engine tuning,M1,driver,Blood driver,1012,single,synthesis,ms,38524
+earlier engine tuning,M1,driver,Blood driver,1012,single,first_chunk,ms,218
+earlier engine tuning,M1,driver,Blood driver,1012,single,audio,s,377.6
+earlier engine tuning,M1,driver,Blood driver,1012,single,prompt,ms,3195
+earlier engine tuning,M1,driver,Blood driver,1012,single,vocoder,ms,35257
+earlier engine tuning,M1,driver,Blood driver,,four documents,synthesis_total,s,63.554
+earlier engine tuning,M1,driver,Blood driver,,four documents,throughput,audio_s_per_s,9.818422
+earlier engine tuning,M4,driver,Zig original,43,single,synthesis,ms,5667.5
+earlier engine tuning,M4,driver,Zig original,43,single,first_chunk,ms,633.9
+earlier engine tuning,M4,driver,Zig original,43,single,audio,s,15.325
+earlier engine tuning,M4,driver,Zig original,43,single,prompt,ms,58.6
+earlier engine tuning,M4,driver,Zig original,43,single,vocoder,ms,5608.9
+earlier engine tuning,M4,driver,Zig original,154,single,synthesis,ms,21390.1
+earlier engine tuning,M4,driver,Zig original,154,single,first_chunk,ms,684.8
+earlier engine tuning,M4,driver,Zig original,154,single,audio,s,58.475
+earlier engine tuning,M4,driver,Zig original,154,single,prompt,ms,208.9
+earlier engine tuning,M4,driver,Zig original,154,single,vocoder,ms,21180.9
+earlier engine tuning,M4,driver,Zig original,457,single,synthesis,ms,63268.4
+earlier engine tuning,M4,driver,Zig original,457,single,first_chunk,ms,643.9
+earlier engine tuning,M4,driver,Zig original,457,single,audio,s,172.7
+earlier engine tuning,M4,driver,Zig original,457,single,prompt,ms,615.1
+earlier engine tuning,M4,driver,Zig original,457,single,vocoder,ms,62652.7
+earlier engine tuning,M4,driver,Zig original,1012,single,synthesis,ms,171537.7
+earlier engine tuning,M4,driver,Zig original,1012,single,first_chunk,ms,687.8
+earlier engine tuning,M4,driver,Zig original,1012,single,audio,s,377.775
+earlier engine tuning,M4,driver,Zig original,1012,single,prompt,ms,1565.6
+earlier engine tuning,M4,driver,Zig original,1012,single,vocoder,ms,169971
+earlier engine tuning,M4,driver,Zig original,,four documents,synthesis_total,s,261.8637
+earlier engine tuning,M4,driver,Zig original,,four documents,throughput,audio_s_per_s,2.383969
+earlier engine tuning,M4,driver,Zig optimized,43,single,synthesis,ms,1115.6
+earlier engine tuning,M4,driver,Zig optimized,43,single,first_chunk,ms,132
+earlier engine tuning,M4,driver,Zig optimized,43,single,audio,s,15.325
+earlier engine tuning,M4,driver,Zig optimized,43,single,prompt,ms,57.4
+earlier engine tuning,M4,driver,Zig optimized,43,single,vocoder,ms,1058.1
+earlier engine tuning,M4,driver,Zig optimized,154,single,synthesis,ms,3961
+earlier engine tuning,M4,driver,Zig optimized,154,single,first_chunk,ms,131.4
+earlier engine tuning,M4,driver,Zig optimized,154,single,audio,s,58.475
+earlier engine tuning,M4,driver,Zig optimized,154,single,prompt,ms,207.9
+earlier engine tuning,M4,driver,Zig optimized,154,single,vocoder,ms,3753
+earlier engine tuning,M4,driver,Zig optimized,457,single,synthesis,ms,11611.3
+earlier engine tuning,M4,driver,Zig optimized,457,single,first_chunk,ms,123.5
+earlier engine tuning,M4,driver,Zig optimized,457,single,audio,s,172.7
+earlier engine tuning,M4,driver,Zig optimized,457,single,prompt,ms,609.2
+earlier engine tuning,M4,driver,Zig optimized,457,single,vocoder,ms,11001.5
+earlier engine tuning,M4,driver,Zig optimized,1012,single,synthesis,ms,25423.5
+earlier engine tuning,M4,driver,Zig optimized,1012,single,first_chunk,ms,153.6
+earlier engine tuning,M4,driver,Zig optimized,1012,single,audio,s,377.775
+earlier engine tuning,M4,driver,Zig optimized,1012,single,prompt,ms,1316.9
+earlier engine tuning,M4,driver,Zig optimized,1012,single,vocoder,ms,24105.9
+earlier engine tuning,M4,driver,Zig optimized,,four documents,synthesis_total,s,42.1114
+earlier engine tuning,M4,driver,Zig optimized,,four documents,throughput,audio_s_per_s,14.824371
+paired rerun,M4,driver,Zig,43,trial 1,synthesis,ms,1398.3
+paired rerun,M4,driver,Zig,43,trial 1,first_chunk,ms,151.3
+paired rerun,M4,driver,Zig,43,trial 1,model_load,s,0.713
+paired rerun,M4,driver,Zig,43,trial 1,warmup,s,0.155
+paired rerun,M4,driver,Zig,43,trial 1,warmup_peak_rss,MiB,469
+paired rerun,M4,driver,Zig,43,trial 1,document_peak_rss,MiB,473
+paired rerun,M4,driver,Zig,43,trial 1,text_preparation,us,25.9
+paired rerun,M4,driver,Zig,43,trial 1,chunks,count,4
+paired rerun,M4,driver,Zig,43,trial 1,audio,s,15.325
+paired rerun,M4,driver,Zig,43,trial 2,synthesis,ms,1405
+paired rerun,M4,driver,Zig,43,trial 2,first_chunk,ms,150.6
+paired rerun,M4,driver,Zig,43,trial 2,model_load,s,0.497
+paired rerun,M4,driver,Zig,43,trial 2,warmup,s,0.144
+paired rerun,M4,driver,Zig,43,trial 2,warmup_peak_rss,MiB,543
+paired rerun,M4,driver,Zig,43,trial 2,document_peak_rss,MiB,552
+paired rerun,M4,driver,Zig,43,trial 2,text_preparation,us,23.1
+paired rerun,M4,driver,Zig,43,trial 2,chunks,count,4
+paired rerun,M4,driver,Zig,43,trial 2,audio,s,15.325
+paired rerun,M4,driver,Zig,43,trial 3,synthesis,ms,1365
+paired rerun,M4,driver,Zig,43,trial 3,first_chunk,ms,150.2
+paired rerun,M4,driver,Zig,43,trial 3,model_load,s,0.489
+paired rerun,M4,driver,Zig,43,trial 3,warmup,s,0.127
+paired rerun,M4,driver,Zig,43,trial 3,warmup_peak_rss,MiB,500
+paired rerun,M4,driver,Zig,43,trial 3,document_peak_rss,MiB,515
+paired rerun,M4,driver,Zig,43,trial 3,text_preparation,us,23
+paired rerun,M4,driver,Zig,43,trial 3,chunks,count,4
+paired rerun,M4,driver,Zig,43,trial 3,audio,s,15.325
+paired rerun,M4,driver,Zig,43,median of 3,synthesis,ms,1398.3
+paired rerun,M4,driver,Zig,43,median of 3,first_chunk,ms,150.6
+paired rerun,M4,driver,Zig,43,median of 3,text_preparation,us,23.1
+paired rerun,M4,driver,Zig,154,trial 1,synthesis,ms,5116.6
+paired rerun,M4,driver,Zig,154,trial 1,first_chunk,ms,163.5
+paired rerun,M4,driver,Zig,154,trial 1,model_load,s,0.485
+paired rerun,M4,driver,Zig,154,trial 1,warmup,s,0.144
+paired rerun,M4,driver,Zig,154,trial 1,warmup_peak_rss,MiB,542
+paired rerun,M4,driver,Zig,154,trial 1,document_peak_rss,MiB,555
+paired rerun,M4,driver,Zig,154,trial 1,text_preparation,us,25.5
+paired rerun,M4,driver,Zig,154,trial 1,chunks,count,13
+paired rerun,M4,driver,Zig,154,trial 1,audio,s,58.475
+paired rerun,M4,driver,Zig,154,trial 2,synthesis,ms,5139.3
+paired rerun,M4,driver,Zig,154,trial 2,first_chunk,ms,167.1
+paired rerun,M4,driver,Zig,154,trial 2,model_load,s,0.505
+paired rerun,M4,driver,Zig,154,trial 2,warmup,s,0.137
+paired rerun,M4,driver,Zig,154,trial 2,warmup_peak_rss,MiB,533
+paired rerun,M4,driver,Zig,154,trial 2,document_peak_rss,MiB,546
+paired rerun,M4,driver,Zig,154,trial 2,text_preparation,us,25.8
+paired rerun,M4,driver,Zig,154,trial 2,chunks,count,13
+paired rerun,M4,driver,Zig,154,trial 2,audio,s,58.475
+paired rerun,M4,driver,Zig,154,trial 3,synthesis,ms,5196.2
+paired rerun,M4,driver,Zig,154,trial 3,first_chunk,ms,162.1
+paired rerun,M4,driver,Zig,154,trial 3,model_load,s,0.504
+paired rerun,M4,driver,Zig,154,trial 3,warmup,s,0.143
+paired rerun,M4,driver,Zig,154,trial 3,warmup_peak_rss,MiB,535
+paired rerun,M4,driver,Zig,154,trial 3,document_peak_rss,MiB,543
+paired rerun,M4,driver,Zig,154,trial 3,text_preparation,us,65
+paired rerun,M4,driver,Zig,154,trial 3,chunks,count,13
+paired rerun,M4,driver,Zig,154,trial 3,audio,s,58.475
+paired rerun,M4,driver,Zig,154,median of 3,synthesis,ms,5139.3
+paired rerun,M4,driver,Zig,154,median of 3,first_chunk,ms,163.5
+paired rerun,M4,driver,Zig,154,median of 3,text_preparation,us,25.8
+paired rerun,M4,driver,Zig,457,trial 1,synthesis,ms,14992
+paired rerun,M4,driver,Zig,457,trial 1,first_chunk,ms,160.8
+paired rerun,M4,driver,Zig,457,trial 1,model_load,s,0.496
+paired rerun,M4,driver,Zig,457,trial 1,warmup,s,0.144
+paired rerun,M4,driver,Zig,457,trial 1,warmup_peak_rss,MiB,538
+paired rerun,M4,driver,Zig,457,trial 1,document_peak_rss,MiB,551
+paired rerun,M4,driver,Zig,457,trial 1,text_preparation,us,36.3
+paired rerun,M4,driver,Zig,457,trial 1,chunks,count,37
+paired rerun,M4,driver,Zig,457,trial 1,audio,s,172.7
+paired rerun,M4,driver,Zig,457,trial 2,synthesis,ms,15430.2
+paired rerun,M4,driver,Zig,457,trial 2,first_chunk,ms,156.5
+paired rerun,M4,driver,Zig,457,trial 2,model_load,s,0.562
+paired rerun,M4,driver,Zig,457,trial 2,warmup,s,0.166
+paired rerun,M4,driver,Zig,457,trial 2,warmup_peak_rss,MiB,526
+paired rerun,M4,driver,Zig,457,trial 2,document_peak_rss,MiB,537
+paired rerun,M4,driver,Zig,457,trial 2,text_preparation,us,73.3
+paired rerun,M4,driver,Zig,457,trial 2,chunks,count,37
+paired rerun,M4,driver,Zig,457,trial 2,audio,s,172.7
+paired rerun,M4,driver,Zig,457,median of 2,synthesis,ms,15211.1
+paired rerun,M4,driver,Zig,457,median of 2,first_chunk,ms,158.65
+paired rerun,M4,driver,Zig,457,median of 2,text_preparation,us,54.8
+paired rerun,M4,driver,Zig,1012,trial 1,synthesis,ms,35643.6
+paired rerun,M4,driver,Zig,1012,trial 1,first_chunk,ms,187.4
+paired rerun,M4,driver,Zig,1012,trial 1,model_load,s,0.595
+paired rerun,M4,driver,Zig,1012,trial 1,warmup,s,0.134
+paired rerun,M4,driver,Zig,1012,trial 1,warmup_peak_rss,MiB,507
+paired rerun,M4,driver,Zig,1012,trial 1,document_peak_rss,MiB,513
+paired rerun,M4,driver,Zig,1012,trial 1,text_preparation,us,90.1
+paired rerun,M4,driver,Zig,1012,trial 1,chunks,count,79
+paired rerun,M4,driver,Zig,1012,trial 1,audio,s,377.775
+paired rerun,M4,driver,Zig,1012,trial 2,synthesis,ms,38857.8
+paired rerun,M4,driver,Zig,1012,trial 2,first_chunk,ms,190.4
+paired rerun,M4,driver,Zig,1012,trial 2,model_load,s,0.561
+paired rerun,M4,driver,Zig,1012,trial 2,warmup,s,0.146
+paired rerun,M4,driver,Zig,1012,trial 2,warmup_peak_rss,MiB,526
+paired rerun,M4,driver,Zig,1012,trial 2,document_peak_rss,MiB,536
+paired rerun,M4,driver,Zig,1012,trial 2,text_preparation,us,53.4
+paired rerun,M4,driver,Zig,1012,trial 2,chunks,count,79
+paired rerun,M4,driver,Zig,1012,trial 2,audio,s,377.775
+paired rerun,M4,driver,Zig,1012,median of 2,synthesis,ms,37250.7
+paired rerun,M4,driver,Zig,1012,median of 2,first_chunk,ms,188.9
+paired rerun,M4,driver,Zig,1012,median of 2,text_preparation,us,71.75
+paired rerun,M4,driver,Zig,,four document medians,synthesis_total,s,58.9994
+paired rerun,M4,driver,Zig,,four document medians,audio_total,s,624.275
+paired rerun,M4,driver,Zig,,four document medians,throughput,audio_s_per_s,10.58104
+paired rerun,M4,driver,Zig,,median of 10,model_load,ms,504.5
+paired rerun,M4,driver,Zig,,median of 10,warmup,ms,144
+paired rerun,M4,driver,Zig,,median of 10,warmup_peak_rss,MiB,529.5
+paired rerun,M4,driver,Zig,,median of 10,document_peak_rss,MiB,540
+paired rerun,M4,driver,Blood,43,trial 1,synthesis,ms,1434
+paired rerun,M4,driver,Blood,43,trial 1,first_chunk,ms,161
+paired rerun,M4,driver,Blood,43,trial 1,model_load,s,0.5
+paired rerun,M4,driver,Blood,43,trial 1,warmup,s,0.135
+paired rerun,M4,driver,Blood,43,trial 1,warmup_peak_rss,MiB,529
+paired rerun,M4,driver,Blood,43,trial 1,document_peak_rss,MiB,534
+paired rerun,M4,driver,Blood,43,trial 1,text_preparation,us,2
+paired rerun,M4,driver,Blood,43,trial 1,chunks,count,4
+paired rerun,M4,driver,Blood,43,trial 1,audio,s,15.325
+paired rerun,M4,driver,Blood,43,trial 2,synthesis,ms,1367
+paired rerun,M4,driver,Blood,43,trial 2,first_chunk,ms,146
+paired rerun,M4,driver,Blood,43,trial 2,model_load,s,0.524
+paired rerun,M4,driver,Blood,43,trial 2,warmup,s,0.125
+paired rerun,M4,driver,Blood,43,trial 2,warmup_peak_rss,MiB,497
+paired rerun,M4,driver,Blood,43,trial 2,document_peak_rss,MiB,502
+paired rerun,M4,driver,Blood,43,trial 2,text_preparation,us,3
+paired rerun,M4,driver,Blood,43,trial 2,chunks,count,4
+paired rerun,M4,driver,Blood,43,trial 2,audio,s,15.325
+paired rerun,M4,driver,Blood,43,trial 3,synthesis,ms,1379
+paired rerun,M4,driver,Blood,43,trial 3,first_chunk,ms,147
+paired rerun,M4,driver,Blood,43,trial 3,model_load,s,0.491
+paired rerun,M4,driver,Blood,43,trial 3,warmup,s,0.124
+paired rerun,M4,driver,Blood,43,trial 3,warmup_peak_rss,MiB,517
+paired rerun,M4,driver,Blood,43,trial 3,document_peak_rss,MiB,530
+paired rerun,M4,driver,Blood,43,trial 3,text_preparation,us,2
+paired rerun,M4,driver,Blood,43,trial 3,chunks,count,4
+paired rerun,M4,driver,Blood,43,trial 3,audio,s,15.325
+paired rerun,M4,driver,Blood,43,median of 3,synthesis,ms,1379
+paired rerun,M4,driver,Blood,43,median of 3,first_chunk,ms,147
+paired rerun,M4,driver,Blood,43,median of 3,text_preparation,us,2
+paired rerun,M4,driver,Blood,154,trial 1,synthesis,ms,5030
+paired rerun,M4,driver,Blood,154,trial 1,first_chunk,ms,156
+paired rerun,M4,driver,Blood,154,trial 1,model_load,s,0.496
+paired rerun,M4,driver,Blood,154,trial 1,warmup,s,0.131
+paired rerun,M4,driver,Blood,154,trial 1,warmup_peak_rss,MiB,549
+paired rerun,M4,driver,Blood,154,trial 1,document_peak_rss,MiB,560
+paired rerun,M4,driver,Blood,154,trial 1,text_preparation,us,7
+paired rerun,M4,driver,Blood,154,trial 1,chunks,count,13
+paired rerun,M4,driver,Blood,154,trial 1,audio,s,58.475
+paired rerun,M4,driver,Blood,154,trial 2,synthesis,ms,5002
+paired rerun,M4,driver,Blood,154,trial 2,first_chunk,ms,161
+paired rerun,M4,driver,Blood,154,trial 2,model_load,s,0.489
+paired rerun,M4,driver,Blood,154,trial 2,warmup,s,0.131
+paired rerun,M4,driver,Blood,154,trial 2,warmup_peak_rss,MiB,519
+paired rerun,M4,driver,Blood,154,trial 2,document_peak_rss,MiB,529
+paired rerun,M4,driver,Blood,154,trial 2,text_preparation,us,5
+paired rerun,M4,driver,Blood,154,trial 2,chunks,count,13
+paired rerun,M4,driver,Blood,154,trial 2,audio,s,58.475
+paired rerun,M4,driver,Blood,154,trial 3,synthesis,ms,5004
+paired rerun,M4,driver,Blood,154,trial 3,first_chunk,ms,161
+paired rerun,M4,driver,Blood,154,trial 3,model_load,s,0.564
+paired rerun,M4,driver,Blood,154,trial 3,warmup,s,0.131
+paired rerun,M4,driver,Blood,154,trial 3,warmup_peak_rss,MiB,519
+paired rerun,M4,driver,Blood,154,trial 3,document_peak_rss,MiB,527
+paired rerun,M4,driver,Blood,154,trial 3,text_preparation,us,5
+paired rerun,M4,driver,Blood,154,trial 3,chunks,count,13
+paired rerun,M4,driver,Blood,154,trial 3,audio,s,58.475
+paired rerun,M4,driver,Blood,154,median of 3,synthesis,ms,5004
+paired rerun,M4,driver,Blood,154,median of 3,first_chunk,ms,161
+paired rerun,M4,driver,Blood,154,median of 3,text_preparation,us,5
+paired rerun,M4,driver,Blood,457,trial 1,synthesis,ms,14659
+paired rerun,M4,driver,Blood,457,trial 1,first_chunk,ms,153
+paired rerun,M4,driver,Blood,457,trial 1,model_load,s,0.574
+paired rerun,M4,driver,Blood,457,trial 1,warmup,s,0.129
+paired rerun,M4,driver,Blood,457,trial 1,warmup_peak_rss,MiB,551
+paired rerun,M4,driver,Blood,457,trial 1,document_peak_rss,MiB,561
+paired rerun,M4,driver,Blood,457,trial 1,text_preparation,us,15
+paired rerun,M4,driver,Blood,457,trial 1,chunks,count,37
+paired rerun,M4,driver,Blood,457,trial 1,audio,s,172.7
+paired rerun,M4,driver,Blood,457,trial 2,synthesis,ms,14666
+paired rerun,M4,driver,Blood,457,trial 2,first_chunk,ms,150
+paired rerun,M4,driver,Blood,457,trial 2,model_load,s,0.552
+paired rerun,M4,driver,Blood,457,trial 2,warmup,s,0.131
+paired rerun,M4,driver,Blood,457,trial 2,warmup_peak_rss,MiB,543
+paired rerun,M4,driver,Blood,457,trial 2,document_peak_rss,MiB,552
+paired rerun,M4,driver,Blood,457,trial 2,text_preparation,us,32
+paired rerun,M4,driver,Blood,457,trial 2,chunks,count,37
+paired rerun,M4,driver,Blood,457,trial 2,audio,s,172.7
+paired rerun,M4,driver,Blood,457,median of 2,synthesis,ms,14662.5
+paired rerun,M4,driver,Blood,457,median of 2,first_chunk,ms,151.5
+paired rerun,M4,driver,Blood,457,median of 2,text_preparation,us,23.5
+paired rerun,M4,driver,Blood,1012,trial 1,synthesis,ms,33338
+paired rerun,M4,driver,Blood,1012,trial 1,first_chunk,ms,183
+paired rerun,M4,driver,Blood,1012,trial 1,model_load,s,0.555
+paired rerun,M4,driver,Blood,1012,trial 1,warmup,s,0.126
+paired rerun,M4,driver,Blood,1012,trial 1,warmup_peak_rss,MiB,467
+paired rerun,M4,driver,Blood,1012,trial 1,document_peak_rss,MiB,482
+paired rerun,M4,driver,Blood,1012,trial 1,text_preparation,us,18
+paired rerun,M4,driver,Blood,1012,trial 1,chunks,count,79
+paired rerun,M4,driver,Blood,1012,trial 1,audio,s,377.775
+paired rerun,M4,driver,Blood,1012,trial 2,synthesis,ms,42047
+paired rerun,M4,driver,Blood,1012,trial 2,first_chunk,ms,180
+paired rerun,M4,driver,Blood,1012,trial 2,model_load,s,0.547
+paired rerun,M4,driver,Blood,1012,trial 2,warmup,s,0.142
+paired rerun,M4,driver,Blood,1012,trial 2,warmup_peak_rss,MiB,495
+paired rerun,M4,driver,Blood,1012,trial 2,document_peak_rss,MiB,512
+paired rerun,M4,driver,Blood,1012,trial 2,text_preparation,us,14
+paired rerun,M4,driver,Blood,1012,trial 2,chunks,count,79
+paired rerun,M4,driver,Blood,1012,trial 2,audio,s,377.775
+paired rerun,M4,driver,Blood,1012,median of 2,synthesis,ms,37692.5
+paired rerun,M4,driver,Blood,1012,median of 2,first_chunk,ms,181.5
+paired rerun,M4,driver,Blood,1012,median of 2,text_preparation,us,16
+paired rerun,M4,driver,Blood,,four document medians,synthesis_total,s,58.738
+paired rerun,M4,driver,Blood,,four document medians,audio_total,s,624.275
+paired rerun,M4,driver,Blood,,four document medians,throughput,audio_s_per_s,10.628128
+paired rerun,M4,driver,Blood,,median of 10,model_load,ms,535.5
+paired rerun,M4,driver,Blood,,median of 10,warmup,ms,131
+paired rerun,M4,driver,Blood,,median of 10,warmup_peak_rss,MiB,519
+paired rerun,M4,driver,Blood,,median of 10,document_peak_rss,MiB,529.5
+three-way rerun,M4,driver,Original Zig,43,trial 1,synthesis,ms,5956.3
+three-way rerun,M4,driver,Original Zig,43,trial 1,first_chunk,ms,646.5
+three-way rerun,M4,driver,Original Zig,43,trial 1,model_load,s,0.683
+three-way rerun,M4,driver,Original Zig,43,trial 1,warmup,s,0.553
+three-way rerun,M4,driver,Original Zig,43,trial 1,warmup_peak_rss,MiB,395
+three-way rerun,M4,driver,Original Zig,43,trial 1,document_peak_rss,MiB,401
+three-way rerun,M4,driver,Original Zig,43,trial 1,text_preparation,us,60.9
+three-way rerun,M4,driver,Original Zig,43,trial 1,chunks,count,4
+three-way rerun,M4,driver,Original Zig,43,trial 1,audio,s,15.325
+three-way rerun,M4,driver,Original Zig,43,trial 2,synthesis,ms,6252.5
+three-way rerun,M4,driver,Original Zig,43,trial 2,first_chunk,ms,783.7
+three-way rerun,M4,driver,Original Zig,43,trial 2,model_load,s,0.717
+three-way rerun,M4,driver,Original Zig,43,trial 2,warmup,s,0.721
+three-way rerun,M4,driver,Original Zig,43,trial 2,warmup_peak_rss,MiB,407
+three-way rerun,M4,driver,Original Zig,43,trial 2,document_peak_rss,MiB,407
+three-way rerun,M4,driver,Original Zig,43,trial 2,text_preparation,us,55.1
+three-way rerun,M4,driver,Original Zig,43,trial 2,chunks,count,4
+three-way rerun,M4,driver,Original Zig,43,trial 2,audio,s,15.325
+three-way rerun,M4,driver,Original Zig,43,trial 3,synthesis,ms,5761.1
+three-way rerun,M4,driver,Original Zig,43,trial 3,first_chunk,ms,642.7
+three-way rerun,M4,driver,Original Zig,43,trial 3,model_load,s,0.512
+three-way rerun,M4,driver,Original Zig,43,trial 3,warmup,s,0.502
+three-way rerun,M4,driver,Original Zig,43,trial 3,warmup_peak_rss,MiB,425
+three-way rerun,M4,driver,Original Zig,43,trial 3,document_peak_rss,MiB,437
+three-way rerun,M4,driver,Original Zig,43,trial 3,text_preparation,us,18.7
+three-way rerun,M4,driver,Original Zig,43,trial 3,chunks,count,4
+three-way rerun,M4,driver,Original Zig,43,trial 3,audio,s,15.325
+three-way rerun,M4,driver,Original Zig,43,median of 3,synthesis,ms,5956.3
+three-way rerun,M4,driver,Original Zig,43,median of 3,first_chunk,ms,646.5
+three-way rerun,M4,driver,Original Zig,43,median of 3,text_preparation,us,55.1
+three-way rerun,M4,driver,Original Zig,154,trial 1,synthesis,ms,21470.9
+three-way rerun,M4,driver,Original Zig,154,trial 1,first_chunk,ms,682.7
+three-way rerun,M4,driver,Original Zig,154,trial 1,model_load,s,0.519
+three-way rerun,M4,driver,Original Zig,154,trial 1,warmup,s,0.503
+three-way rerun,M4,driver,Original Zig,154,trial 1,warmup_peak_rss,MiB,404
+three-way rerun,M4,driver,Original Zig,154,trial 1,document_peak_rss,MiB,420
+three-way rerun,M4,driver,Original Zig,154,trial 1,text_preparation,us,60.3
+three-way rerun,M4,driver,Original Zig,154,trial 1,chunks,count,13
+three-way rerun,M4,driver,Original Zig,154,trial 1,audio,s,58.475
+three-way rerun,M4,driver,Original Zig,154,trial 2,synthesis,ms,21649.2
+three-way rerun,M4,driver,Original Zig,154,trial 2,first_chunk,ms,703.7
+three-way rerun,M4,driver,Original Zig,154,trial 2,model_load,s,0.53
+three-way rerun,M4,driver,Original Zig,154,trial 2,warmup,s,0.567
+three-way rerun,M4,driver,Original Zig,154,trial 2,warmup_peak_rss,MiB,441
+three-way rerun,M4,driver,Original Zig,154,trial 2,document_peak_rss,MiB,443
+three-way rerun,M4,driver,Original Zig,154,trial 2,text_preparation,us,31.3
+three-way rerun,M4,driver,Original Zig,154,trial 2,chunks,count,13
+three-way rerun,M4,driver,Original Zig,154,trial 2,audio,s,58.475
+three-way rerun,M4,driver,Original Zig,154,trial 3,synthesis,ms,21839.2
+three-way rerun,M4,driver,Original Zig,154,trial 3,first_chunk,ms,704.3
+three-way rerun,M4,driver,Original Zig,154,trial 3,model_load,s,0.518
+three-way rerun,M4,driver,Original Zig,154,trial 3,warmup,s,0.501
+three-way rerun,M4,driver,Original Zig,154,trial 3,warmup_peak_rss,MiB,425
+three-way rerun,M4,driver,Original Zig,154,trial 3,document_peak_rss,MiB,433
+three-way rerun,M4,driver,Original Zig,154,trial 3,text_preparation,us,34.2
+three-way rerun,M4,driver,Original Zig,154,trial 3,chunks,count,13
+three-way rerun,M4,driver,Original Zig,154,trial 3,audio,s,58.475
+three-way rerun,M4,driver,Original Zig,154,median of 3,synthesis,ms,21649.2
+three-way rerun,M4,driver,Original Zig,154,median of 3,first_chunk,ms,703.7
+three-way rerun,M4,driver,Original Zig,154,median of 3,text_preparation,us,34.2
+three-way rerun,M4,driver,Original Zig,457,trial 1,synthesis,ms,67911.5
+three-way rerun,M4,driver,Original Zig,457,trial 1,first_chunk,ms,684.9
+three-way rerun,M4,driver,Original Zig,457,trial 1,model_load,s,0.571
+three-way rerun,M4,driver,Original Zig,457,trial 1,warmup,s,0.556
+three-way rerun,M4,driver,Original Zig,457,trial 1,warmup_peak_rss,MiB,424
+three-way rerun,M4,driver,Original Zig,457,trial 1,document_peak_rss,MiB,434
+three-way rerun,M4,driver,Original Zig,457,trial 1,text_preparation,us,72.9
+three-way rerun,M4,driver,Original Zig,457,trial 1,chunks,count,37
+three-way rerun,M4,driver,Original Zig,457,trial 1,audio,s,172.7
+three-way rerun,M4,driver,Original Zig,457,median of 1,synthesis,ms,67911.5
+three-way rerun,M4,driver,Original Zig,457,median of 1,first_chunk,ms,684.9
+three-way rerun,M4,driver,Original Zig,457,median of 1,text_preparation,us,72.9
+three-way rerun,M4,driver,Original Zig,1012,trial 1,synthesis,ms,167110.7
+three-way rerun,M4,driver,Original Zig,1012,trial 1,first_chunk,ms,805.7
+three-way rerun,M4,driver,Original Zig,1012,trial 1,model_load,s,0.637
+three-way rerun,M4,driver,Original Zig,1012,trial 1,warmup,s,0.588
+three-way rerun,M4,driver,Original Zig,1012,trial 1,warmup_peak_rss,MiB,425
+three-way rerun,M4,driver,Original Zig,1012,trial 1,document_peak_rss,MiB,434
+three-way rerun,M4,driver,Original Zig,1012,trial 1,text_preparation,us,108.4
+three-way rerun,M4,driver,Original Zig,1012,trial 1,chunks,count,79
+three-way rerun,M4,driver,Original Zig,1012,trial 1,audio,s,377.775
+three-way rerun,M4,driver,Original Zig,1012,median of 1,synthesis,ms,167110.7
+three-way rerun,M4,driver,Original Zig,1012,median of 1,first_chunk,ms,805.7
+three-way rerun,M4,driver,Original Zig,1012,median of 1,text_preparation,us,108.4
+three-way rerun,M4,driver,Original Zig,,four document medians,synthesis_total,s,262.6277
+three-way rerun,M4,driver,Original Zig,,four document medians,audio_total,s,624.275
+three-way rerun,M4,driver,Original Zig,,four document medians,throughput,audio_s_per_s,2.377034
+three-way rerun,M4,driver,Original Zig,,median of 8,model_load,ms,550.5
+three-way rerun,M4,driver,Original Zig,,median of 8,warmup,ms,554.5
+three-way rerun,M4,driver,Original Zig,,median of 8,warmup_peak_rss,MiB,424.5
+three-way rerun,M4,driver,Original Zig,,median of 8,document_peak_rss,MiB,433.5
+earlier Mac baseline,M4,menu bar,Original,,trial 1,launch_to_health,ms,133.329084
+earlier Mac baseline,M4,menu bar,Original,,trial 1,physical_footprint,MiB,17.813477
+earlier Mac baseline,M4,menu bar,Original,,trial 1,idle_rss,MiB,74.96875
+earlier Mac baseline,M4,menu bar,Original,,trial 1,idle_cpu,percent,0.00033
+earlier Mac baseline,M4,menu bar,Original,,trial 1,startup_peak,MiB,17.954102
+earlier Mac baseline,M4,menu bar,Original,,trial 1,threads,count,8
+earlier Mac baseline,M4,menu bar,Original,,trial 2,launch_to_health,ms,133.776125
+earlier Mac baseline,M4,menu bar,Original,,trial 2,physical_footprint,MiB,17.344727
+earlier Mac baseline,M4,menu bar,Original,,trial 2,idle_rss,MiB,64.96875
+earlier Mac baseline,M4,menu bar,Original,,trial 2,idle_cpu,percent,0.000348
+earlier Mac baseline,M4,menu bar,Original,,trial 2,startup_peak,MiB,17.485352
+earlier Mac baseline,M4,menu bar,Original,,trial 2,threads,count,8
+earlier Mac baseline,M4,menu bar,Original,,trial 3,launch_to_health,ms,132.813916
+earlier Mac baseline,M4,menu bar,Original,,trial 3,physical_footprint,MiB,17.516602
+earlier Mac baseline,M4,menu bar,Original,,trial 3,idle_rss,MiB,68.171875
+earlier Mac baseline,M4,menu bar,Original,,trial 3,idle_cpu,percent,0.000258
+earlier Mac baseline,M4,menu bar,Original,,trial 3,startup_peak,MiB,17.594727
+earlier Mac baseline,M4,menu bar,Original,,trial 3,threads,count,8
+earlier Mac baseline,M4,menu bar,Original,,trial 4,launch_to_health,ms,126.16925
+earlier Mac baseline,M4,menu bar,Original,,trial 4,physical_footprint,MiB,17.797852
+earlier Mac baseline,M4,menu bar,Original,,trial 4,idle_rss,MiB,64.828125
+earlier Mac baseline,M4,menu bar,Original,,trial 4,idle_cpu,percent,0.000381
+earlier Mac baseline,M4,menu bar,Original,,trial 4,startup_peak,MiB,17.891602
+earlier Mac baseline,M4,menu bar,Original,,trial 4,threads,count,8
+earlier Mac baseline,M4,menu bar,Original,,trial 5,launch_to_health,ms,168.251417
+earlier Mac baseline,M4,menu bar,Original,,trial 5,physical_footprint,MiB,17.329102
+earlier Mac baseline,M4,menu bar,Original,,trial 5,idle_rss,MiB,66.65625
+earlier Mac baseline,M4,menu bar,Original,,trial 5,idle_cpu,percent,0.000472
+earlier Mac baseline,M4,menu bar,Original,,trial 5,startup_peak,MiB,17.454102
+earlier Mac baseline,M4,menu bar,Original,,trial 5,threads,count,8
+earlier Mac baseline,M4,menu bar,Original,,median of 5,launch_to_health,ms,133.329084
+earlier Mac baseline,M4,menu bar,Original,,median of 5,physical_footprint,MiB,17.516602
+earlier Mac baseline,M4,menu bar,Original,,median of 5,idle_rss,MiB,66.65625
+earlier Mac baseline,M4,menu bar,Original,,median of 5,idle_cpu,percent,0.000348
+earlier Mac baseline,M4,menu bar,Original,,median of 5,startup_peak,MiB,17.594727
+earlier Mac baseline,M4,menu bar,Original,,median of 5,threads,count,8
+earlier Mac baseline,M4,Models window,Original,,trial 1,physical_footprint,MiB,33.844727
+earlier Mac baseline,M4,Models window,Original,,trial 1,peak_physical_footprint,MiB,34.594727
+earlier Mac baseline,M4,Models window,Original,,trial 2,physical_footprint,MiB,33.469727
+earlier Mac baseline,M4,Models window,Original,,trial 2,peak_physical_footprint,MiB,34.063477
+earlier Mac baseline,M4,Models window,Original,,trial 3,physical_footprint,MiB,34.329102
+earlier Mac baseline,M4,Models window,Original,,trial 3,peak_physical_footprint,MiB,34.954102
+earlier Mac baseline,M4,Models window,Original,,median of 3,physical_footprint,MiB,33.844727
+earlier Mac baseline,M4,Models window,Original,,median of 3,peak_physical_footprint,MiB,34.594727
+earlier Mac baseline,M4,package,Original,,build artifact,main_executable,MiB,13.430328
+earlier Mac baseline,M4,package,Original,,build artifact,app_on_disk,MiB,45.785156
+earlier Mac baseline,M4,package,Original,,build artifact,cli,MiB,12.985832
+earlier Mac baseline,M4,package,Original,,build artifact,dmg,MiB,18.803235
+earlier Mac baseline,M4,package,Original,,build artifact,update_zip,MiB,15.546369
+earlier Mac baseline,M4,package,Original,,build artifact,directly_linked_libraries,count,41
+earlier Mac baseline,M4,package,Original,,build artifact,swift_runtime,count,19
+three-way rerun,M4,driver,Zig,43,trial 1,synthesis,ms,1552.6
+three-way rerun,M4,driver,Zig,43,trial 1,first_chunk,ms,158
+three-way rerun,M4,driver,Zig,43,trial 1,model_load,s,0.7
+three-way rerun,M4,driver,Zig,43,trial 1,warmup,s,0.162
+three-way rerun,M4,driver,Zig,43,trial 1,warmup_peak_rss,MiB,432
+three-way rerun,M4,driver,Zig,43,trial 1,document_peak_rss,MiB,434
+three-way rerun,M4,driver,Zig,43,trial 1,text_preparation,us,56.7
+three-way rerun,M4,driver,Zig,43,trial 1,chunks,count,4
+three-way rerun,M4,driver,Zig,43,trial 1,audio,s,15.325
+three-way rerun,M4,driver,Zig,43,trial 2,synthesis,ms,1454.2
+three-way rerun,M4,driver,Zig,43,trial 2,first_chunk,ms,150.8
+three-way rerun,M4,driver,Zig,43,trial 2,model_load,s,0.532
+three-way rerun,M4,driver,Zig,43,trial 2,warmup,s,0.149
+three-way rerun,M4,driver,Zig,43,trial 2,warmup_peak_rss,MiB,500
+three-way rerun,M4,driver,Zig,43,trial 2,document_peak_rss,MiB,505
+three-way rerun,M4,driver,Zig,43,trial 2,text_preparation,us,22.3
+three-way rerun,M4,driver,Zig,43,trial 2,chunks,count,4
+three-way rerun,M4,driver,Zig,43,trial 2,audio,s,15.325
+three-way rerun,M4,driver,Zig,43,trial 3,synthesis,ms,1422.9
+three-way rerun,M4,driver,Zig,43,trial 3,first_chunk,ms,158.7
+three-way rerun,M4,driver,Zig,43,trial 3,model_load,s,0.532
+three-way rerun,M4,driver,Zig,43,trial 3,warmup,s,0.142
+three-way rerun,M4,driver,Zig,43,trial 3,warmup_peak_rss,MiB,509
+three-way rerun,M4,driver,Zig,43,trial 3,document_peak_rss,MiB,514
+three-way rerun,M4,driver,Zig,43,trial 3,text_preparation,us,58.1
+three-way rerun,M4,driver,Zig,43,trial 3,chunks,count,4
+three-way rerun,M4,driver,Zig,43,trial 3,audio,s,15.325
+three-way rerun,M4,driver,Zig,43,median of 3,synthesis,ms,1454.2
+three-way rerun,M4,driver,Zig,43,median of 3,first_chunk,ms,158
+three-way rerun,M4,driver,Zig,43,median of 3,text_preparation,us,56.7
+three-way rerun,M4,driver,Zig,154,trial 1,synthesis,ms,5223.3
+three-way rerun,M4,driver,Zig,154,trial 1,first_chunk,ms,172.9
+three-way rerun,M4,driver,Zig,154,trial 1,model_load,s,0.528
+three-way rerun,M4,driver,Zig,154,trial 1,warmup,s,0.141
+three-way rerun,M4,driver,Zig,154,trial 1,warmup_peak_rss,MiB,490
+three-way rerun,M4,driver,Zig,154,trial 1,document_peak_rss,MiB,508
+three-way rerun,M4,driver,Zig,154,trial 1,text_preparation,us,28.9
+three-way rerun,M4,driver,Zig,154,trial 1,chunks,count,13
+three-way rerun,M4,driver,Zig,154,trial 1,audio,s,58.475
+three-way rerun,M4,driver,Zig,154,trial 2,synthesis,ms,5513.1
+three-way rerun,M4,driver,Zig,154,trial 2,first_chunk,ms,187.1
+three-way rerun,M4,driver,Zig,154,trial 2,model_load,s,0.604
+three-way rerun,M4,driver,Zig,154,trial 2,warmup,s,0.18
+three-way rerun,M4,driver,Zig,154,trial 2,warmup_peak_rss,MiB,509
+three-way rerun,M4,driver,Zig,154,trial 2,document_peak_rss,MiB,514
+three-way rerun,M4,driver,Zig,154,trial 2,text_preparation,us,65.8
+three-way rerun,M4,driver,Zig,154,trial 2,chunks,count,13
+three-way rerun,M4,driver,Zig,154,trial 2,audio,s,58.475
+three-way rerun,M4,driver,Zig,154,trial 3,synthesis,ms,5373.3
+three-way rerun,M4,driver,Zig,154,trial 3,first_chunk,ms,166.2
+three-way rerun,M4,driver,Zig,154,trial 3,model_load,s,0.603
+three-way rerun,M4,driver,Zig,154,trial 3,warmup,s,0.14
+three-way rerun,M4,driver,Zig,154,trial 3,warmup_peak_rss,MiB,507
+three-way rerun,M4,driver,Zig,154,trial 3,document_peak_rss,MiB,516
+three-way rerun,M4,driver,Zig,154,trial 3,text_preparation,us,61
+three-way rerun,M4,driver,Zig,154,trial 3,chunks,count,13
+three-way rerun,M4,driver,Zig,154,trial 3,audio,s,58.475
+three-way rerun,M4,driver,Zig,154,median of 3,synthesis,ms,5373.3
+three-way rerun,M4,driver,Zig,154,median of 3,first_chunk,ms,172.9
+three-way rerun,M4,driver,Zig,154,median of 3,text_preparation,us,61
+three-way rerun,M4,driver,Zig,457,trial 1,synthesis,ms,17524.7
+three-way rerun,M4,driver,Zig,457,trial 1,first_chunk,ms,169.2
+three-way rerun,M4,driver,Zig,457,trial 1,model_load,s,0.608
+three-way rerun,M4,driver,Zig,457,trial 1,warmup,s,0.163
+three-way rerun,M4,driver,Zig,457,trial 1,warmup_peak_rss,MiB,513
+three-way rerun,M4,driver,Zig,457,trial 1,document_peak_rss,MiB,528
+three-way rerun,M4,driver,Zig,457,trial 1,text_preparation,us,78.4
+three-way rerun,M4,driver,Zig,457,trial 1,chunks,count,37
+three-way rerun,M4,driver,Zig,457,trial 1,audio,s,172.7
+three-way rerun,M4,driver,Zig,457,median of 1,synthesis,ms,17524.7
+three-way rerun,M4,driver,Zig,457,median of 1,first_chunk,ms,169.2
+three-way rerun,M4,driver,Zig,457,median of 1,text_preparation,us,78.4
+three-way rerun,M4,driver,Zig,1012,trial 1,synthesis,ms,42749.8
+three-way rerun,M4,driver,Zig,1012,trial 1,first_chunk,ms,190.2
+three-way rerun,M4,driver,Zig,1012,trial 1,model_load,s,0.621
+three-way rerun,M4,driver,Zig,1012,trial 1,warmup,s,0.131
+three-way rerun,M4,driver,Zig,1012,trial 1,warmup_peak_rss,MiB,488
+three-way rerun,M4,driver,Zig,1012,trial 1,document_peak_rss,MiB,493
+three-way rerun,M4,driver,Zig,1012,trial 1,text_preparation,us,94.9
+three-way rerun,M4,driver,Zig,1012,trial 1,chunks,count,79
+three-way rerun,M4,driver,Zig,1012,trial 1,audio,s,377.775
+three-way rerun,M4,driver,Zig,1012,median of 1,synthesis,ms,42749.8
+three-way rerun,M4,driver,Zig,1012,median of 1,first_chunk,ms,190.2
+three-way rerun,M4,driver,Zig,1012,median of 1,text_preparation,us,94.9
+three-way rerun,M4,driver,Zig,,four document medians,synthesis_total,s,67.102
+three-way rerun,M4,driver,Zig,,four document medians,audio_total,s,624.275
+three-way rerun,M4,driver,Zig,,four document medians,throughput,audio_s_per_s,9.303374
+three-way rerun,M4,driver,Zig,,median of 8,model_load,ms,603.5
+three-way rerun,M4,driver,Zig,,median of 8,warmup,ms,145.5
+three-way rerun,M4,driver,Zig,,median of 8,warmup_peak_rss,MiB,503.5
+three-way rerun,M4,driver,Zig,,median of 8,document_peak_rss,MiB,511
+full rewrite,M4,menu bar,Zig + Swift,,trial 1,launch_to_health,ms,173.181833
+full rewrite,M4,menu bar,Zig + Swift,,trial 1,physical_footprint,MiB,17.297852
+full rewrite,M4,menu bar,Zig + Swift,,trial 1,idle_rss,MiB,65.640625
+full rewrite,M4,menu bar,Zig + Swift,,trial 1,idle_cpu,percent,0.000629
+full rewrite,M4,menu bar,Zig + Swift,,trial 1,startup_peak,MiB,17.782227
+full rewrite,M4,menu bar,Zig + Swift,,trial 1,threads,count,8
+full rewrite,M4,menu bar,Zig + Swift,,trial 2,launch_to_health,ms,202.911417
+full rewrite,M4,menu bar,Zig + Swift,,trial 2,physical_footprint,MiB,17.188477
+full rewrite,M4,menu bar,Zig + Swift,,trial 2,idle_rss,MiB,74.640625
+full rewrite,M4,menu bar,Zig + Swift,,trial 2,idle_cpu,percent,0.000488
+full rewrite,M4,menu bar,Zig + Swift,,trial 2,startup_peak,MiB,17.297852
+full rewrite,M4,menu bar,Zig + Swift,,trial 2,threads,count,8
+full rewrite,M4,menu bar,Zig + Swift,,trial 3,launch_to_health,ms,187.97875
+full rewrite,M4,menu bar,Zig + Swift,,trial 3,physical_footprint,MiB,16.704102
+full rewrite,M4,menu bar,Zig + Swift,,trial 3,idle_rss,MiB,74.125
+full rewrite,M4,menu bar,Zig + Swift,,trial 3,idle_cpu,percent,0.000607
+full rewrite,M4,menu bar,Zig + Swift,,trial 3,startup_peak,MiB,16.766602
+full rewrite,M4,menu bar,Zig + Swift,,trial 3,threads,count,8
+full rewrite,M4,menu bar,Zig + Swift,,trial 4,launch_to_health,ms,170.931417
+full rewrite,M4,menu bar,Zig + Swift,,trial 4,physical_footprint,MiB,16.844727
+full rewrite,M4,menu bar,Zig + Swift,,trial 4,idle_rss,MiB,74.171875
+full rewrite,M4,menu bar,Zig + Swift,,trial 4,idle_cpu,percent,0.000543
+full rewrite,M4,menu bar,Zig + Swift,,trial 4,startup_peak,MiB,16.844727
+full rewrite,M4,menu bar,Zig + Swift,,trial 4,threads,count,8
+full rewrite,M4,menu bar,Zig + Swift,,trial 5,launch_to_health,ms,192.482959
+full rewrite,M4,menu bar,Zig + Swift,,trial 5,physical_footprint,MiB,17.079102
+full rewrite,M4,menu bar,Zig + Swift,,trial 5,idle_rss,MiB,74.390625
+full rewrite,M4,menu bar,Zig + Swift,,trial 5,idle_cpu,percent,0.000389
+full rewrite,M4,menu bar,Zig + Swift,,trial 5,startup_peak,MiB,17.125977
+full rewrite,M4,menu bar,Zig + Swift,,trial 5,threads,count,8
+full rewrite,M4,menu bar,Zig + Swift,,median of 5,launch_to_health,ms,187.97875
+full rewrite,M4,menu bar,Zig + Swift,,median of 5,physical_footprint,MiB,17.079102
+full rewrite,M4,menu bar,Zig + Swift,,median of 5,idle_rss,MiB,74.171875
+full rewrite,M4,menu bar,Zig + Swift,,median of 5,idle_cpu,percent,0.000543
+full rewrite,M4,menu bar,Zig + Swift,,median of 5,startup_peak,MiB,17.125977
+full rewrite,M4,menu bar,Zig + Swift,,median of 5,threads,count,8
+full rewrite,M4,Models window,Zig + Swift,,trial 1,physical_footprint,MiB,32.704041
+full rewrite,M4,Models window,Zig + Swift,,trial 1,peak_physical_footprint,MiB,33.360268
+full rewrite,M4,Models window,Zig + Swift,,trial 2,physical_footprint,MiB,32.391632
+full rewrite,M4,Models window,Zig + Swift,,trial 2,peak_physical_footprint,MiB,32.985336
+full rewrite,M4,Models window,Zig + Swift,,trial 3,physical_footprint,MiB,31.672928
+full rewrite,M4,Models window,Zig + Swift,,trial 3,peak_physical_footprint,MiB,31.954132
+full rewrite,M4,Models window,Zig + Swift,,median of 3,physical_footprint,MiB,32.391632
+full rewrite,M4,Models window,Zig + Swift,,median of 3,peak_physical_footprint,MiB,32.985336
+full rewrite,M4,package,Zig + Swift,,build artifact,main_executable,MiB,18.526474
+full rewrite,M4,package,Zig + Swift,,build artifact,app_on_disk,MiB,56.136719
+full rewrite,M4,package,Zig + Swift,,build artifact,cli,MiB,18.209984
+full rewrite,M4,package,Zig + Swift,,build artifact,dmg,MiB,21.041896
+full rewrite,M4,package,Zig + Swift,,build artifact,update_zip,MiB,17.363065
+full rewrite,M4,package,Zig + Swift,,build artifact,directly_linked_libraries,count,42
+full rewrite,M4,package,Zig + Swift,,build artifact,swift_runtime,count,20
+three-way rerun,M4,driver,Blood,43,trial 1,synthesis,ms,1543
+three-way rerun,M4,driver,Blood,43,trial 1,first_chunk,ms,178
+three-way rerun,M4,driver,Blood,43,trial 1,model_load,s,0.534
+three-way rerun,M4,driver,Blood,43,trial 1,warmup,s,0.157
+three-way rerun,M4,driver,Blood,43,trial 1,warmup_peak_rss,MiB,482
+three-way rerun,M4,driver,Blood,43,trial 1,document_peak_rss,MiB,485
+three-way rerun,M4,driver,Blood,43,trial 1,text_preparation,us,3
+three-way rerun,M4,driver,Blood,43,trial 1,chunks,count,4
+three-way rerun,M4,driver,Blood,43,trial 1,audio,s,15.325
+three-way rerun,M4,driver,Blood,43,trial 2,synthesis,ms,1472
+three-way rerun,M4,driver,Blood,43,trial 2,first_chunk,ms,153
+three-way rerun,M4,driver,Blood,43,trial 2,model_load,s,0.565
+three-way rerun,M4,driver,Blood,43,trial 2,warmup,s,0.132
+three-way rerun,M4,driver,Blood,43,trial 2,warmup_peak_rss,MiB,492
+three-way rerun,M4,driver,Blood,43,trial 2,document_peak_rss,MiB,497
+three-way rerun,M4,driver,Blood,43,trial 2,text_preparation,us,2
+three-way rerun,M4,driver,Blood,43,trial 2,chunks,count,4
+three-way rerun,M4,driver,Blood,43,trial 2,audio,s,15.325
+three-way rerun,M4,driver,Blood,43,trial 3,synthesis,ms,1403
+three-way rerun,M4,driver,Blood,43,trial 3,first_chunk,ms,155
+three-way rerun,M4,driver,Blood,43,trial 3,model_load,s,0.546
+three-way rerun,M4,driver,Blood,43,trial 3,warmup,s,0.157
+three-way rerun,M4,driver,Blood,43,trial 3,warmup_peak_rss,MiB,511
+three-way rerun,M4,driver,Blood,43,trial 3,document_peak_rss,MiB,521
+three-way rerun,M4,driver,Blood,43,trial 3,text_preparation,us,3
+three-way rerun,M4,driver,Blood,43,trial 3,chunks,count,4
+three-way rerun,M4,driver,Blood,43,trial 3,audio,s,15.325
+three-way rerun,M4,driver,Blood,43,median of 3,synthesis,ms,1472
+three-way rerun,M4,driver,Blood,43,median of 3,first_chunk,ms,155
+three-way rerun,M4,driver,Blood,43,median of 3,text_preparation,us,3
+three-way rerun,M4,driver,Blood,154,trial 1,synthesis,ms,5123
+three-way rerun,M4,driver,Blood,154,trial 1,first_chunk,ms,164
+three-way rerun,M4,driver,Blood,154,trial 1,model_load,s,0.535
+three-way rerun,M4,driver,Blood,154,trial 1,warmup,s,0.213
+three-way rerun,M4,driver,Blood,154,trial 1,warmup_peak_rss,MiB,504
+three-way rerun,M4,driver,Blood,154,trial 1,document_peak_rss,MiB,506
+three-way rerun,M4,driver,Blood,154,trial 1,text_preparation,us,8
+three-way rerun,M4,driver,Blood,154,trial 1,chunks,count,13
+three-way rerun,M4,driver,Blood,154,trial 1,audio,s,58.475
+three-way rerun,M4,driver,Blood,154,trial 2,synthesis,ms,5238
+three-way rerun,M4,driver,Blood,154,trial 2,first_chunk,ms,177
+three-way rerun,M4,driver,Blood,154,trial 2,model_load,s,0.595
+three-way rerun,M4,driver,Blood,154,trial 2,warmup,s,0.134
+three-way rerun,M4,driver,Blood,154,trial 2,warmup_peak_rss,MiB,509
+three-way rerun,M4,driver,Blood,154,trial 2,document_peak_rss,MiB,524
+three-way rerun,M4,driver,Blood,154,trial 2,text_preparation,us,12
+three-way rerun,M4,driver,Blood,154,trial 2,chunks,count,13
+three-way rerun,M4,driver,Blood,154,trial 2,audio,s,58.475
+three-way rerun,M4,driver,Blood,154,trial 3,synthesis,ms,5210
+three-way rerun,M4,driver,Blood,154,trial 3,first_chunk,ms,162
+three-way rerun,M4,driver,Blood,154,trial 3,model_load,s,0.591
+three-way rerun,M4,driver,Blood,154,trial 3,warmup,s,0.127
+three-way rerun,M4,driver,Blood,154,trial 3,warmup_peak_rss,MiB,485
+three-way rerun,M4,driver,Blood,154,trial 3,document_peak_rss,MiB,497
+three-way rerun,M4,driver,Blood,154,trial 3,text_preparation,us,5
+three-way rerun,M4,driver,Blood,154,trial 3,chunks,count,13
+three-way rerun,M4,driver,Blood,154,trial 3,audio,s,58.475
+three-way rerun,M4,driver,Blood,154,median of 3,synthesis,ms,5210
+three-way rerun,M4,driver,Blood,154,median of 3,first_chunk,ms,164
+three-way rerun,M4,driver,Blood,154,median of 3,text_preparation,us,8
+three-way rerun,M4,driver,Blood,457,trial 1,synthesis,ms,16466
+three-way rerun,M4,driver,Blood,457,trial 1,first_chunk,ms,160
+three-way rerun,M4,driver,Blood,457,trial 1,model_load,s,0.53
+three-way rerun,M4,driver,Blood,457,trial 1,warmup,s,0.166
+three-way rerun,M4,driver,Blood,457,trial 1,warmup_peak_rss,MiB,489
+three-way rerun,M4,driver,Blood,457,trial 1,document_peak_rss,MiB,504
+three-way rerun,M4,driver,Blood,457,trial 1,text_preparation,us,9
+three-way rerun,M4,driver,Blood,457,trial 1,chunks,count,37
+three-way rerun,M4,driver,Blood,457,trial 1,audio,s,172.7
+three-way rerun,M4,driver,Blood,457,median of 1,synthesis,ms,16466
+three-way rerun,M4,driver,Blood,457,median of 1,first_chunk,ms,160
+three-way rerun,M4,driver,Blood,457,median of 1,text_preparation,us,9
+three-way rerun,M4,driver,Blood,1012,trial 1,synthesis,ms,48202
+three-way rerun,M4,driver,Blood,1012,trial 1,first_chunk,ms,222
+three-way rerun,M4,driver,Blood,1012,trial 1,model_load,s,1.003
+three-way rerun,M4,driver,Blood,1012,trial 1,warmup,s,0.143
+three-way rerun,M4,driver,Blood,1012,trial 1,warmup_peak_rss,MiB,486
+three-way rerun,M4,driver,Blood,1012,trial 1,document_peak_rss,MiB,494
+three-way rerun,M4,driver,Blood,1012,trial 1,text_preparation,us,38
+three-way rerun,M4,driver,Blood,1012,trial 1,chunks,count,79
+three-way rerun,M4,driver,Blood,1012,trial 1,audio,s,377.775
+three-way rerun,M4,driver,Blood,1012,median of 1,synthesis,ms,48202
+three-way rerun,M4,driver,Blood,1012,median of 1,first_chunk,ms,222
+three-way rerun,M4,driver,Blood,1012,median of 1,text_preparation,us,38
+three-way rerun,M4,driver,Blood,,four document medians,synthesis_total,s,71.35
+three-way rerun,M4,driver,Blood,,four document medians,audio_total,s,624.275
+three-way rerun,M4,driver,Blood,,four document medians,throughput,audio_s_per_s,8.749474
+three-way rerun,M4,driver,Blood,,median of 8,model_load,ms,555.5
+three-way rerun,M4,driver,Blood,,median of 8,warmup,ms,150
+three-way rerun,M4,driver,Blood,,median of 8,warmup_peak_rss,MiB,490.5
+three-way rerun,M4,driver,Blood,,median of 8,document_peak_rss,MiB,500.5
+full rewrite,M4,menu bar,Blood,,trial 1,launch_to_health,ms,77.614041
+full rewrite,M4,menu bar,Blood,,trial 1,physical_footprint,MiB,24.329102
+full rewrite,M4,menu bar,Blood,,trial 1,idle_rss,MiB,69.421875
+full rewrite,M4,menu bar,Blood,,trial 1,idle_cpu,percent,0.000743
+full rewrite,M4,menu bar,Blood,,trial 1,startup_peak,MiB,24.875977
+full rewrite,M4,menu bar,Blood,,trial 1,threads,count,8
+full rewrite,M4,menu bar,Blood,,trial 2,launch_to_health,ms,82.029042
+full rewrite,M4,menu bar,Blood,,trial 2,physical_footprint,MiB,22.594727
+full rewrite,M4,menu bar,Blood,,trial 2,idle_rss,MiB,70.0625
+full rewrite,M4,menu bar,Blood,,trial 2,idle_cpu,percent,0.000719
+full rewrite,M4,menu bar,Blood,,trial 2,startup_peak,MiB,22.672852
+full rewrite,M4,menu bar,Blood,,trial 2,threads,count,8
+full rewrite,M4,menu bar,Blood,,trial 3,launch_to_health,ms,80.094958
+full rewrite,M4,menu bar,Blood,,trial 3,physical_footprint,MiB,24.204102
+full rewrite,M4,menu bar,Blood,,trial 3,idle_rss,MiB,54.65625
+full rewrite,M4,menu bar,Blood,,trial 3,idle_cpu,percent,0.000765
+full rewrite,M4,menu bar,Blood,,trial 3,startup_peak,MiB,24.282227
+full rewrite,M4,menu bar,Blood,,trial 3,threads,count,7
+full rewrite,M4,menu bar,Blood,,trial 4,launch_to_health,ms,80.3035
+full rewrite,M4,menu bar,Blood,,trial 4,physical_footprint,MiB,22.672852
+full rewrite,M4,menu bar,Blood,,trial 4,idle_rss,MiB,59.171875
+full rewrite,M4,menu bar,Blood,,trial 4,idle_cpu,percent,0.00071
+full rewrite,M4,menu bar,Blood,,trial 4,startup_peak,MiB,22.735352
+full rewrite,M4,menu bar,Blood,,trial 4,threads,count,7
+full rewrite,M4,menu bar,Blood,,trial 5,launch_to_health,ms,82.971084
+full rewrite,M4,menu bar,Blood,,trial 5,physical_footprint,MiB,24.657227
+full rewrite,M4,menu bar,Blood,,trial 5,idle_rss,MiB,56.140625
+full rewrite,M4,menu bar,Blood,,trial 5,idle_cpu,percent,0.000796
+full rewrite,M4,menu bar,Blood,,trial 5,startup_peak,MiB,24.625977
+full rewrite,M4,menu bar,Blood,,trial 5,threads,count,8
+full rewrite,M4,menu bar,Blood,,median of 5,launch_to_health,ms,80.3035
+full rewrite,M4,menu bar,Blood,,median of 5,physical_footprint,MiB,24.204102
+full rewrite,M4,menu bar,Blood,,median of 5,idle_rss,MiB,59.171875
+full rewrite,M4,menu bar,Blood,,median of 5,idle_cpu,percent,0.000743
+full rewrite,M4,menu bar,Blood,,median of 5,startup_peak,MiB,24.282227
+full rewrite,M4,menu bar,Blood,,median of 5,threads,count,8
+full rewrite,M4,Models window,Blood,,trial 1,physical_footprint,MiB,57.969711
+full rewrite,M4,Models window,Blood,,trial 1,peak_physical_footprint,MiB,136.547813
+full rewrite,M4,Models window,Blood,,trial 2,physical_footprint,MiB,57.079086
+full rewrite,M4,Models window,Blood,,trial 2,peak_physical_footprint,MiB,143.594711
+full rewrite,M4,Models window,Blood,,trial 3,physical_footprint,MiB,57.282234
+full rewrite,M4,Models window,Blood,,trial 3,peak_physical_footprint,MiB,135.860359
+full rewrite,M4,Models window,Blood,,median of 3,physical_footprint,MiB,57.282234
+full rewrite,M4,Models window,Blood,,median of 3,peak_physical_footprint,MiB,136.547813
+full rewrite,M4,package,Blood,,build artifact,main_executable,MiB,16.387009
+full rewrite,M4,package,Blood,,build artifact,app_on_disk,MiB,50.867188
+full rewrite,M4,package,Blood,,build artifact,cli,MiB,15.112859
+full rewrite,M4,package,Blood,,build artifact,dmg,MiB,20.44444
+full rewrite,M4,package,Blood,,build artifact,update_zip,MiB,16.864691
+full rewrite,M4,package,Blood,,build artifact,directly_linked_libraries,count,27
+full rewrite,M4,package,Blood,,build artifact,swift_runtime,count,0

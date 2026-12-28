@@ -1,0 +1,138 @@
+---
+import SiteLayout from "./SiteLayout.astro";
+import { building, benchmarking } from "../data/talk-to-me";
+interface Props {
+    post: typeof building;
+    sections: { id: string; label: string; detail: string }[];
+    summary: string;
+}
+const { post, sections, summary } = Astro.props;
+const companion = post.part === 1 ? benchmarking : building;
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: new URL(post.image, Astro.site).href,
+    datePublished: post.published,
+    dateModified: post.published,
+    author: { "@type": "Person", name: "Daniel Cluff", url: "https://danielcluff.com" },
+    mainEntityOfPage: new URL(post.href, Astro.site).href,
+};
+---
+<SiteLayout
+    title={`${post.title} | Daniel Cluff`}
+    description={post.description}
+    image={post.image}
+    imageAlt={post.imageAlt}
+    article={{ published: post.published, modified: post.published }}
+    structuredData={structuredData}
+>
+    <main id="main" class="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+        <article>
+            <header>
+                <a class="back" href="/blog">← All writing</a>
+                <div class:list={["hero", { benchmark: post.part === 2 }]}>
+                    <div>
+                        <p class="label">Talk to Me · Part {post.part} / 2 · {post.category}</p>
+                        <h1>{post.heading}<span>.</span></h1>
+                        <div class="lede"><slot name="lede" /></div>
+                        <p class="byline">By Daniel Cluff · <time datetime={post.published}>
+                            {new Date(post.published).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
+                        </time></p>
+                    </div>
+                    <div class="art"><slot name="art" /></div>
+                </div>
+            </header>
+            <section class="overview" aria-label="Overview">
+                <div>
+                    <h2 class="label">The short version</h2>
+                    <p>{summary}</p>
+                    <a href={companion.href}>Part {companion.part} · {companion.heading} ↗</a>
+                </div>
+                <nav aria-label="Article sections">
+                    <ol>
+                        {sections.map(({ id, label, detail }, i) => (
+                            <li>
+                                <a href={`#${id}`}>
+                                    <span class="number">0{i + 1}</span>
+                                    <span><strong>{label}</strong><small>{detail}</small></span>
+                                    <span aria-hidden="true">↓</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+            </section>
+            <div class="body"><slot /></div>
+            <footer>
+                <div class="download">
+                    <a href="/downloads/talk-to-me/Talk-to-Me-0.2.0-arm64.zip" download data-astro-reload>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+                        </svg>
+                        Download Talk to Me
+                    </a>
+                    <span>Apple silicon · macOS 15+ · ZIP, 17.7 MB</span>
+                </div>
+                <p>Version 0.2.0 is a development build. Apple hasn’t notarized it, so macOS may block it from opening.</p>
+            </footer>
+        </article>
+    </main>
+</SiteLayout>
+
+<style>
+    article { padding-block: 2.5rem 6rem; }
+    .back, .byline { font-size: .83rem; color: #aaa; }
+    .back:hover, .overview > div a:hover { color: var(--color-rose-400); }
+    .hero { display: grid; grid-template-columns: 1.3fr .85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-block: 3rem 4rem; }
+    .art { min-width: 0; }
+    .hero.benchmark { grid-template-columns: 1fr 1.35fr; gap: 3rem; }
+    .label, .number, .body :global(.section-label) { font: .73rem/1.7 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .11em; color: var(--color-sky-400); }
+    h1 { font-size: clamp(4rem, 7.8vw, 7.6rem); font-weight: 700; line-height: .97; letter-spacing: -.075em; margin-block: 1.45rem; }
+    .benchmark h1 { font-size: clamp(3rem, 6.4vw, 6.1rem); }
+    h1 span, .number, .body :global(.section-label) { color: var(--color-rose-400); }
+    .lede { max-width: 34rem; font-size: clamp(1.15rem, 1.8vw, 1.55rem); line-height: 1.55; color: #ddd; text-wrap: pretty; }
+    .byline { margin-top: 1.6rem; }
+    .overview { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4.5rem; border: 1px solid #404040; background: #1c1c1c; padding: clamp(1.25rem, 3vw, 2.65rem); border-radius: .5rem; }
+    .overview p { margin-block: 1.15rem 1.4rem; font-size: clamp(1.03rem, 1.48vw, 1.3rem); line-height: 1.65; color: #ddd; }
+    .overview > div a { font-size: .9rem; color: #fda4af; }
+    .overview li + li { border-top: 1px solid #363636; }
+    .overview li a { display: grid; grid-template-columns: 1.5rem 1fr 1rem; gap: .7rem; padding-block: .87rem; }
+    .overview li:first-child a { padding-top: 0; }
+    .overview li:last-child a { padding-bottom: 0; }
+    .overview li a:hover strong { color: var(--color-rose-400); }
+    .overview strong { font-size: .95rem; font-weight: 600; }
+    .overview small { display: block; font-size: .83rem; line-height: 1.5; color: #aaa; margin-top: .15rem; }
+    .body, footer { margin-inline: auto; max-width: 46rem; }
+    .body :global(section) { margin-top: 4.5rem; scroll-margin-top: 2rem; }
+    .body :global(h2) { margin-block: .8rem 1.5rem; font-size: clamp(1.8rem, 3.1vw, 2.6rem); line-height: 1.12; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+    .body :global(section > p:not(.section-label)), .body :global(.method p) { margin-block: 1.2rem; font-size: 1.1rem; line-height: 1.83; color: #d4d4d4; }
+    .body :global(p strong) { color: white; }
+    .body :global(p a) { color: #fda4af; text-decoration: underline; text-underline-offset: .23rem; }
+    .body :global(p a:hover) { color: white; }
+    .body :global(code) { font-size: .9em; color: #f5f5f5; overflow-wrap: anywhere; }
+    .body :global(figure) { margin-block: 2rem; }
+    @media (min-width: 1024px) {
+        .body :global(figure) { margin-inline: -4.5rem; }
+    }
+    footer { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #404040; color: #bdbdc7; font-size: .91rem; }
+    .download { display: flex; align-items: center; gap: .9rem 1.3rem; flex-wrap: wrap; }
+    .download a { display: inline-flex; gap: .65rem; align-items: center; padding: .88rem 1.25rem; background: #f4f4f5; color: #171717; font-weight: 650; font-size: 1rem; line-height: 1.2; border-radius: .6rem; }
+    .download a:hover { background: #bae6fd; }
+    .download a:focus-visible { outline: .15rem solid #7dd3fc; outline-offset: .3rem; }
+    footer p { margin-top: .9rem; line-height: 1.55; }
+    @media (max-width: 1040px) {
+        .hero.benchmark { grid-template-columns: 1fr; gap: 2rem; }
+        .benchmark h1 { font-size: 9vw; }
+        .overview { gap: 2rem; }
+    }
+    @media (max-width: 785px) {
+        .hero, .overview { grid-template-columns: 1fr; }
+        .hero:not(.benchmark) .art { max-width: 20rem; justify-self: center; }
+        .hero { margin-block: 2rem 2.5rem; }
+        .hero h1 { font-size: clamp(2.65rem, 13vw, 5rem); }
+        article { padding-top: 1.5rem; }
+        .body :global(section) { margin-top: 3.3rem; }
+    }
+</style>

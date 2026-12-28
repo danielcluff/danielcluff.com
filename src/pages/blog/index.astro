@@ -1,7 +1,10 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ArrowIcon from "../../components/ArrowIcon.astro";
-import { clipboardSync as post } from "../../data/clipboard-sync";
+import { clipboardSync } from "../../data/clipboard-sync";
+import { building, benchmarking } from "../../data/talk-to-me";
+const posts = [benchmarking, building, { ...clipboardSync, category: "Project story" }];
+const date = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 ---
 
 <SiteLayout
@@ -18,30 +21,32 @@ import { clipboardSync as post } from "../../data/clipboard-sync";
         <p class="mt-6 max-w-xl text-xl leading-relaxed text-neutral-300">
             The ideas, decisions, and small details behind the software I make.
         </p>
-        <article
-            class="mt-16 grid items-center gap-8 border-t border-white/15 py-10 md:grid-cols-[0.8fr_1fr] lg:gap-16"
-        >
-            <a href={post.href} tabindex="-1" aria-hidden="true"
-                ><img
-                    src={post.image}
-                    alt=""
-                    width="1200"
-                    height="630"
-                    class="w-full rounded-lg"
-                /></a
+        {posts.map((post) => (
+            <article
+                class="first-of-type:mt-16 grid items-center gap-8 border-t border-white/15 py-10 md:grid-cols-[0.8fr_1fr] lg:gap-16"
             >
-            <div>
-                <p class="font-mono text-xs text-neutral-400">
-                    <time datetime={post.published}>November 4, 2026</time> · Project story
-                </p><h2
-                    class="mt-5 text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl"
+                <a href={post.href} tabindex="-1" aria-hidden="true"
+                    ><img
+                        src={post.image}
+                        alt=""
+                        width="1200"
+                        height="630"
+                        class="w-full rounded-lg"
+                    /></a
                 >
-                    <a href={post.href} class="hover:text-rose-500">{post.title}</a>
-                </h2><p class="mt-5 leading-7 text-neutral-300">{post.description}</p><a
-                    href={post.href}
-                    class="mt-6 inline-flex items-center gap-3 text-sm text-rose-500"
-                    >Read the story <ArrowIcon /></a>
-            </div>
-        </article>
+                <div>
+                    <p class="font-mono text-xs text-neutral-400">
+                        <time datetime={post.published}>{date.format(new Date(post.published))}</time> · {post.category}
+                    </p><h2
+                        class="mt-5 text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl"
+                    >
+                        <a href={post.href} class="hover:text-rose-500">{post.title}</a>
+                    </h2><p class="mt-5 leading-7 text-neutral-300">{post.description}</p><a
+                        href={post.href}
+                        class="mt-6 inline-flex items-center gap-3 text-sm text-rose-500"
+                        >Read the post <ArrowIcon /></a>
+                </div>
+            </article>
+        ))}
     </main>
 </SiteLayout>

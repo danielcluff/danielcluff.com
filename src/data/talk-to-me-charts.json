@@ -1,0 +1,1081 @@
+{
+  "launch": {
+    "title": "Where the speedup came from",
+    "chip": "M4",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "Speech  /  10 min 24 s of audio",
+        "rows": [
+          {
+            "label": "Synthesis time",
+            "cells": [
+              {
+                "number": "262.63",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "67.10",
+                "unit": "s",
+                "percent": 25.5502,
+                "change": "−74.4%"
+              },
+              {
+                "number": "71.35",
+                "unit": "s",
+                "percent": 27.1677,
+                "change": "+6.3%"
+              }
+            ]
+          },
+          {
+            "label": "First chunk · 43 words",
+            "cells": [
+              {
+                "number": "646.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "158.0",
+                "unit": "ms",
+                "percent": 24.4393,
+                "change": "−75.6%"
+              },
+              {
+                "number": "155.0",
+                "unit": "ms",
+                "percent": 23.9753,
+                "change": "−1.9%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Mac app  /  Model unloaded",
+        "rows": [
+          {
+            "label": "App launch",
+            "cells": [
+              {
+                "number": "133",
+                "unit": "ms",
+                "percent": 70.9277,
+                "change": "—"
+              },
+              {
+                "number": "188",
+                "unit": "ms",
+                "percent": 100,
+                "change": "+41%"
+              },
+              {
+                "number": "80",
+                "unit": "ms",
+                "percent": 42.7195,
+                "change": "−57.3%"
+              }
+            ]
+          },
+          {
+            "label": "App bundle",
+            "cells": [
+              {
+                "number": "45.79",
+                "unit": "MiB",
+                "percent": 81.5601,
+                "change": "—"
+              },
+              {
+                "number": "56.14",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+22.6%"
+              },
+              {
+                "number": "50.87",
+                "unit": "MiB",
+                "percent": 90.613,
+                "change": "−9.4%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Tuning Kokoro sped up synthesis 3.91× in Zig. The Blood rewrite cut launch time by 57%."
+  },
+  "synthesis-m1": {
+    "title": "What changed inside Kokoro",
+    "chip": "M1",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "Speech  /  Four documents",
+        "rows": [
+          {
+            "label": "Synthesis time",
+            "cells": [
+              {
+                "number": "374.06",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "65.52",
+                "unit": "s",
+                "percent": 17.5154,
+                "change": "−82.5%"
+              },
+              {
+                "number": "63.55",
+                "unit": "s",
+                "percent": 16.9905,
+                "change": "−3%"
+              }
+            ]
+          },
+          {
+            "label": "First audio chunk",
+            "cells": [
+              {
+                "number": "1069.8",
+                "unit": "ms",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "180.6",
+                "unit": "ms",
+                "percent": 16.8817,
+                "change": "−83.1%"
+              },
+              {
+                "number": "175.0",
+                "unit": "ms",
+                "percent": 16.3582,
+                "change": "−3.1%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Longest document  /  1,012 words",
+        "rows": [
+          {
+            "label": "Prompt processing",
+            "cells": [
+              {
+                "number": "2.79",
+                "unit": "s",
+                "percent": 87.2645,
+                "change": "—"
+              },
+              {
+                "number": "3.18",
+                "unit": "s",
+                "percent": 99.4898,
+                "change": "+14%"
+              },
+              {
+                "number": "3.20",
+                "unit": "s",
+                "percent": 100,
+                "change": "+0.5%"
+              }
+            ]
+          },
+          {
+            "label": "Vocoder",
+            "cells": [
+              {
+                "number": "223.51",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "36.51",
+                "unit": "s",
+                "percent": 16.3338,
+                "change": "−83.7%"
+              },
+              {
+                "number": "35.26",
+                "unit": "s",
+                "percent": 15.7744,
+                "change": "−3.4%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "The Zig benchmark was already 5.71× faster after tuning. Blood used the same optimized engine."
+  },
+  "synthesis-m4": {
+    "title": "Ten minutes of speech",
+    "chip": "M4",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "Synthesis time  /  Four documents",
+        "rows": [
+          {
+            "label": "43 words",
+            "cells": [
+              {
+                "number": "5.96",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "1.45",
+                "unit": "s",
+                "percent": 24.4145,
+                "change": "−75.6%"
+              },
+              {
+                "number": "1.47",
+                "unit": "s",
+                "percent": 24.7133,
+                "change": "+1.2%"
+              }
+            ]
+          },
+          {
+            "label": "154 words",
+            "cells": [
+              {
+                "number": "21.65",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "5.37",
+                "unit": "s",
+                "percent": 24.8199,
+                "change": "−75.2%"
+              },
+              {
+                "number": "5.21",
+                "unit": "s",
+                "percent": 24.0656,
+                "change": "−3%"
+              }
+            ]
+          },
+          {
+            "label": "457 words",
+            "cells": [
+              {
+                "number": "67.91",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "17.52",
+                "unit": "s",
+                "percent": 25.8052,
+                "change": "−74.2%"
+              },
+              {
+                "number": "16.47",
+                "unit": "s",
+                "percent": 24.2463,
+                "change": "−6%"
+              }
+            ]
+          },
+          {
+            "label": "1,012 words",
+            "cells": [
+              {
+                "number": "167.11",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "42.75",
+                "unit": "s",
+                "percent": 25.5817,
+                "change": "−74.4%"
+              },
+              {
+                "number": "48.20",
+                "unit": "s",
+                "percent": 28.8444,
+                "change": "+12.8%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "The same 133 chunks went through all three builds. The two optimized builds share one engine."
+  },
+  "first-audio": {
+    "title": "How soon is the first audio ready?",
+    "chip": "M4",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "Getting ready  /  Fresh process",
+        "rows": [
+          {
+            "label": "Model load",
+            "cells": [
+              {
+                "number": "550.5",
+                "unit": "ms",
+                "percent": 91.2179,
+                "change": "—"
+              },
+              {
+                "number": "603.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "+9.6%"
+              },
+              {
+                "number": "555.5",
+                "unit": "ms",
+                "percent": 92.0464,
+                "change": "−8%"
+              }
+            ]
+          },
+          {
+            "label": "Warm-up",
+            "cells": [
+              {
+                "number": "554.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "145.5",
+                "unit": "ms",
+                "percent": 26.2399,
+                "change": "−73.8%"
+              },
+              {
+                "number": "150.0",
+                "unit": "ms",
+                "percent": 27.0514,
+                "change": "+3.1%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Model warm  /  Playback excluded",
+        "rows": [
+          {
+            "label": "First chunk · 43 words",
+            "cells": [
+              {
+                "number": "646.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "158.0",
+                "unit": "ms",
+                "percent": 24.4393,
+                "change": "−75.6%"
+              },
+              {
+                "number": "155.0",
+                "unit": "ms",
+                "percent": 23.9753,
+                "change": "−1.9%"
+              }
+            ]
+          },
+          {
+            "label": "Speed vs real time",
+            "cells": [
+              {
+                "number": "2.38",
+                "unit": "×",
+                "percent": 25.5502,
+                "change": "—"
+              },
+              {
+                "number": "9.30",
+                "unit": "×",
+                "percent": 100,
+                "change": "+291.4%"
+              },
+              {
+                "number": "8.75",
+                "unit": "×",
+                "percent": 94.0463,
+                "change": "−6%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "First audio is the first playable chunk of a 43-word file. Throughput covers all four documents."
+  },
+  "memory": {
+    "title": "How much memory did it use?",
+    "chip": "M4",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "Mac app  /  Physical footprint",
+        "rows": [
+          {
+            "label": "Menu bar only",
+            "cells": [
+              {
+                "number": "17.5",
+                "unit": "MiB",
+                "percent": 72.3704,
+                "change": "—"
+              },
+              {
+                "number": "17.1",
+                "unit": "MiB",
+                "percent": 70.5628,
+                "change": "−2.5%"
+              },
+              {
+                "number": "24.2",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+41.7%"
+              }
+            ]
+          },
+          {
+            "label": "Models window open",
+            "cells": [
+              {
+                "number": "33.8",
+                "unit": "MiB",
+                "percent": 59.0842,
+                "change": "—"
+              },
+              {
+                "number": "32.4",
+                "unit": "MiB",
+                "percent": 56.5474,
+                "change": "−4.3%"
+              },
+              {
+                "number": "57.3",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+76.8%"
+              }
+            ]
+          },
+          {
+            "label": "Startup peak",
+            "cells": [
+              {
+                "number": "17.6",
+                "unit": "MiB",
+                "percent": 72.4593,
+                "change": "—"
+              },
+              {
+                "number": "17.1",
+                "unit": "MiB",
+                "percent": 70.5289,
+                "change": "−2.7%"
+              },
+              {
+                "number": "24.3",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+41.8%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Speech benchmark  /  Separate process",
+        "rows": [
+          {
+            "label": "Engine peak RSS",
+            "cells": [
+              {
+                "number": "433.5",
+                "unit": "MiB",
+                "percent": 84.8337,
+                "change": "—"
+              },
+              {
+                "number": "511.0",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+17.9%"
+              },
+              {
+                "number": "500.5",
+                "unit": "MiB",
+                "percent": 97.9452,
+                "change": "−2.1%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "The model was unloaded in the app. The Blood window was larger than the two Swift windows."
+  },
+  "package": {
+    "title": "What shipped in the app?",
+    "chip": "M4",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "On disk  /  Models excluded",
+        "rows": [
+          {
+            "label": "App bundle",
+            "cells": [
+              {
+                "number": "45.79",
+                "unit": "MiB",
+                "percent": 81.5601,
+                "change": "—"
+              },
+              {
+                "number": "56.14",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+22.6%"
+              },
+              {
+                "number": "50.87",
+                "unit": "MiB",
+                "percent": 90.613,
+                "change": "−9.4%"
+              }
+            ]
+          },
+          {
+            "label": "Main executable",
+            "cells": [
+              {
+                "number": "13.43",
+                "unit": "MiB",
+                "percent": 72.4926,
+                "change": "—"
+              },
+              {
+                "number": "18.53",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+37.9%"
+              },
+              {
+                "number": "16.39",
+                "unit": "MiB",
+                "percent": 88.4518,
+                "change": "−11.5%"
+              }
+            ]
+          },
+          {
+            "label": "Bundled CLI",
+            "cells": [
+              {
+                "number": "12.99",
+                "unit": "MiB",
+                "percent": 71.3116,
+                "change": "—"
+              },
+              {
+                "number": "18.21",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+40.2%"
+              },
+              {
+                "number": "15.11",
+                "unit": "MiB",
+                "percent": 82.9922,
+                "change": "−17%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Download",
+        "rows": [
+          {
+            "label": "Disk image",
+            "cells": [
+              {
+                "number": "18.80",
+                "unit": "MiB",
+                "percent": 89.3609,
+                "change": "—"
+              },
+              {
+                "number": "21.04",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+11.9%"
+              },
+              {
+                "number": "20.44",
+                "unit": "MiB",
+                "percent": 97.1606,
+                "change": "−2.8%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Blood saved 5.27 MiB over optimized Zig + Swift. The original app was still the smallest."
+  },
+  "overview": {
+    "title": "Zig vs Blood",
+    "chip": "M4",
+    "columns": [
+      "Original",
+      "Zig + Swift",
+      "Blood"
+    ],
+    "groups": [
+      {
+        "label": "Speech synthesis  /  Four documents",
+        "rows": [
+          {
+            "label": "Synthesis time",
+            "cells": [
+              {
+                "number": "262.63",
+                "unit": "s",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "67.10",
+                "unit": "s",
+                "percent": 25.5502,
+                "change": "−74.4%"
+              },
+              {
+                "number": "71.35",
+                "unit": "s",
+                "percent": 27.1677,
+                "change": "+6.3%"
+              }
+            ]
+          },
+          {
+            "label": "Speed vs real time",
+            "cells": [
+              {
+                "number": "2.38",
+                "unit": "×",
+                "percent": 25.5502,
+                "change": "—"
+              },
+              {
+                "number": "9.30",
+                "unit": "×",
+                "percent": 100,
+                "change": "+291.4%"
+              },
+              {
+                "number": "8.75",
+                "unit": "×",
+                "percent": 94.0463,
+                "change": "−6%"
+              }
+            ]
+          },
+          {
+            "label": "First chunk · 43 words",
+            "cells": [
+              {
+                "number": "646.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "158.0",
+                "unit": "ms",
+                "percent": 24.4393,
+                "change": "−75.6%"
+              },
+              {
+                "number": "155.0",
+                "unit": "ms",
+                "percent": 23.9753,
+                "change": "−1.9%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Speech engine  /  Fresh process",
+        "rows": [
+          {
+            "label": "Model load",
+            "cells": [
+              {
+                "number": "550.5",
+                "unit": "ms",
+                "percent": 91.2179,
+                "change": "—"
+              },
+              {
+                "number": "603.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "+9.6%"
+              },
+              {
+                "number": "555.5",
+                "unit": "ms",
+                "percent": 92.0464,
+                "change": "−8%"
+              }
+            ]
+          },
+          {
+            "label": "Warm-up",
+            "cells": [
+              {
+                "number": "554.5",
+                "unit": "ms",
+                "percent": 100,
+                "change": "—"
+              },
+              {
+                "number": "145.5",
+                "unit": "ms",
+                "percent": 26.2399,
+                "change": "−73.8%"
+              },
+              {
+                "number": "150.0",
+                "unit": "ms",
+                "percent": 27.0514,
+                "change": "+3.1%"
+              }
+            ]
+          },
+          {
+            "label": "Engine peak RSS",
+            "cells": [
+              {
+                "number": "433.5",
+                "unit": "MiB",
+                "percent": 84.8337,
+                "change": "—"
+              },
+              {
+                "number": "511.0",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+17.9%"
+              },
+              {
+                "number": "500.5",
+                "unit": "MiB",
+                "percent": 97.9452,
+                "change": "−2.1%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Mac app  /  Model unloaded",
+        "rows": [
+          {
+            "label": "App launch",
+            "cells": [
+              {
+                "number": "133",
+                "unit": "ms",
+                "percent": 70.9277,
+                "change": "—"
+              },
+              {
+                "number": "188",
+                "unit": "ms",
+                "percent": 100,
+                "change": "+41%"
+              },
+              {
+                "number": "80",
+                "unit": "ms",
+                "percent": 42.7195,
+                "change": "−57.3%"
+              }
+            ]
+          },
+          {
+            "label": "Menu bar only",
+            "cells": [
+              {
+                "number": "17.5",
+                "unit": "MiB",
+                "percent": 72.3704,
+                "change": "—"
+              },
+              {
+                "number": "17.1",
+                "unit": "MiB",
+                "percent": 70.5628,
+                "change": "−2.5%"
+              },
+              {
+                "number": "24.2",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+41.7%"
+              }
+            ]
+          },
+          {
+            "label": "Models window open",
+            "cells": [
+              {
+                "number": "33.8",
+                "unit": "MiB",
+                "percent": 59.0842,
+                "change": "—"
+              },
+              {
+                "number": "32.4",
+                "unit": "MiB",
+                "percent": 56.5474,
+                "change": "−4.3%"
+              },
+              {
+                "number": "57.3",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+76.8%"
+              }
+            ]
+          },
+          {
+            "label": "Startup peak",
+            "cells": [
+              {
+                "number": "17.6",
+                "unit": "MiB",
+                "percent": 72.4593,
+                "change": "—"
+              },
+              {
+                "number": "17.1",
+                "unit": "MiB",
+                "percent": 70.5289,
+                "change": "−2.7%"
+              },
+              {
+                "number": "24.3",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+41.8%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Size & linking  /  Models excluded",
+        "rows": [
+          {
+            "label": "App bundle",
+            "cells": [
+              {
+                "number": "45.79",
+                "unit": "MiB",
+                "percent": 81.5601,
+                "change": "—"
+              },
+              {
+                "number": "56.14",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+22.6%"
+              },
+              {
+                "number": "50.87",
+                "unit": "MiB",
+                "percent": 90.613,
+                "change": "−9.4%"
+              }
+            ]
+          },
+          {
+            "label": "Main executable",
+            "cells": [
+              {
+                "number": "13.43",
+                "unit": "MiB",
+                "percent": 72.4926,
+                "change": "—"
+              },
+              {
+                "number": "18.53",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+37.9%"
+              },
+              {
+                "number": "16.39",
+                "unit": "MiB",
+                "percent": 88.4518,
+                "change": "−11.5%"
+              }
+            ]
+          },
+          {
+            "label": "Bundled CLI",
+            "cells": [
+              {
+                "number": "12.99",
+                "unit": "MiB",
+                "percent": 71.3116,
+                "change": "—"
+              },
+              {
+                "number": "18.21",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+40.2%"
+              },
+              {
+                "number": "15.11",
+                "unit": "MiB",
+                "percent": 82.9922,
+                "change": "−17%"
+              }
+            ]
+          },
+          {
+            "label": "Disk image",
+            "cells": [
+              {
+                "number": "18.80",
+                "unit": "MiB",
+                "percent": 89.3609,
+                "change": "—"
+              },
+              {
+                "number": "21.04",
+                "unit": "MiB",
+                "percent": 100,
+                "change": "+11.9%"
+              },
+              {
+                "number": "20.44",
+                "unit": "MiB",
+                "percent": 97.1606,
+                "change": "−2.8%"
+              }
+            ]
+          },
+          {
+            "label": "Linked libraries",
+            "cells": [
+              {
+                "number": "41",
+                "unit": "",
+                "percent": 97.619,
+                "change": "—"
+              },
+              {
+                "number": "42",
+                "unit": "",
+                "percent": 100,
+                "change": "+2.4%"
+              },
+              {
+                "number": "27",
+                "unit": "",
+                "percent": 64.2857,
+                "change": "−35.7%"
+              }
+            ]
+          },
+          {
+            "label": "Swift runtime links",
+            "cells": [
+              {
+                "number": "19",
+                "unit": "",
+                "percent": 95,
+                "change": "—"
+              },
+              {
+                "number": "20",
+                "unit": "",
+                "percent": 100,
+                "change": "+5.3%"
+              },
+              {
+                "number": "0",
+                "unit": "",
+                "percent": 0,
+                "change": "−100%"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Original used Zig and Swift. Both later builds use the same optimized Kokoro engine."
+  }
+}
