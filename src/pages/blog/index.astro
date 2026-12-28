@@ -2,8 +2,9 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ArrowIcon from "../../components/ArrowIcon.astro";
 import { clipboardSync } from "../../data/clipboard-sync";
+import { precisionPointer } from "../../data/precision-pointer";
 import { building, benchmarking } from "../../data/talk-to-me";
-const posts = [benchmarking, building, { ...clipboardSync, category: "Project story" }];
+const posts = [precisionPointer, benchmarking, building, { ...clipboardSync, category: "Project story" }];
 const date = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 ---
 

@@ -1,0 +1,584 @@
+---
+import ArrowIcon from "../../components/ArrowIcon.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { precisionPointer as post } from "../../data/precision-pointer";
+
+const sections = [
+    { id: "exactmouse", label: "The old ExactMouse Tool", detail: "What the three modes actually did." },
+    { id: "apple-silicon", label: "The Apple silicon surprise", detail: "One API call, two different values." },
+    { id: "background", label: "A window and a background service", detail: "What moved to Blood and what runs at login." },
+    { id: "settings", label: "Making the settings clear", detail: "The mode picker, live values and the quit button." },
+    { id: "download", label: "Try it", detail: "The signed Mac app and its checksum." },
+];
+const date = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: new URL(post.image, Astro.site).href,
+    datePublished: post.published,
+    dateModified: post.published,
+    author: { "@type": "Person", name: "Daniel Cluff", url: "https://danielcluff.com" },
+    mainEntityOfPage: new URL(post.href, Astro.site).href,
+};
+---
+
+<SiteLayout
+    title={`${post.title} | Daniel Cluff`}
+    description={post.description}
+    image={post.image}
+    imageAlt={post.imageAlt}
+    article={{ published: post.published, modified: post.published }}
+    structuredData={structuredData}
+>
+    <main id="main" class="post mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+        <article>
+            <header>
+                <a class="back-link" href="/blog"><span aria-hidden="true">←</span> All writing</a>
+                <div class="hero">
+                    <div>
+                        <p class="eyebrow">{post.category} · Blood · macOS</p>
+                        <h1>Precision <span class="title-line">Pointer<span class="period" aria-hidden="true">.</span></span></h1>
+                        <p class="lede">
+                            I used an old SteelSeries utility to turn off mouse acceleration. When I rewrote
+                            it for Apple silicon, the one call I thought I could keep was the one that broke.
+                        </p>
+                        <p class="byline">
+                            By Daniel Cluff · <time datetime={post.published}>{date.format(new Date(post.published))}</time>
+                        </p>
+                    </div>
+                    <div class="hero-art">
+                        <img src={post.icon} alt={post.iconAlt} width="1024" height="1024" fetchpriority="high" />
+                    </div>
+                </div>
+            </header>
+
+            <section class="overview" aria-labelledby="overview-title">
+                <div>
+                    <h2 id="overview-title" class="eyebrow">The short version</h2>
+                    <p>
+                        I kept ExactMouse’s three modes, moved them into a background service and built
+                        a settings window in Blood. The trackpad still uses the macOS curve. The
+                        tricky part was getting the native app to write the same value as the old one.
+                    </p>
+                </div>
+                <nav aria-label="Article sections">
+                    <ol>
+                        {sections.map(({ id, label, detail }) => (
+                            <li>
+                                <a href={`#${id}`}>
+                                    <span><strong>{label}</strong><small>{detail}</small></span>
+                                    <ArrowIcon direction="down" />
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+            </section>
+
+            <div class="post-body">
+                <section id="exactmouse">
+                    <p class="section-label">The old ExactMouse Tool</p>
+                    <h2>What did the menu bar app actually do?</h2>
+                    <p>
+                        With mouse acceleration on, moving the mouse the same distance at two different
+                        speeds can send the pointer to two different places. I prefer the same movement
+                        to cover the same distance on screen. On the trackpad I like the macOS curve.
+                        A quick swipe gets me across the screen and a slow one lets me make a small adjustment.
+                        I wanted to keep those two choices on the same Mac.
+                    </p>
+                    <p>
+                        The SteelSeries ExactMouse Tool already gave me that mouse behavior. It was a
+                        2010 Objective-C utility with a menu bar icon and a universal Mach-O containing
+                        PowerPC and two Intel slices. I used the REA CLI to inspect the binary and decode
+                        the plist and Interface Builder files, then used <code>otool</code> to follow the
+                        calls in the Intel code. Most of what I needed was in one Objective-C class.
+                    </p>
+                    <p>
+                        The nib described the menu and its actions. The class used <code>NSUserDefaults</code> to remember
+                        the selected mode as <code>accMode</code> and the original mouse speed as <code>SSMouseOriginalAccelValue</code>.
+                        Underneath that, it read and wrote one setting, <code>HIDMouseAcceleration</code>.
+                        It used <code>IOHIDGetAccelerationWithKey</code> and <code>IOHIDSetAccelerationWithKey</code> to do that.
+                        It used <code>LSSharedFileList</code> to add itself to the old login items list.
+                    </p>
+                    <p>
+                        The useful part was how it decided when to write. I kept the same three modes
+                        in Precision Pointer.
+                    </p>
+                    <dl class="modes">
+                        <div>
+                            <dt>Off</dt>
+                            <dd>Restores the saved mouse speed. macOS handles tracking from there.</dd>
+                        </div>
+                        <div>
+                            <dt>On</dt>
+                            <dd>Disables acceleration until macOS or another app changes the mouse setting. It remembers the new speed and switches itself to Off.</dd>
+                        </div>
+                        <div>
+                            <dt>Always On</dt>
+                            <dd>Disables acceleration and reapplies it whenever the setting changes.</dd>
+                        </div>
+                    </dl>
+                    <p>
+                        On its first launch, ExactMouse read the mouse speed before switching to
+                        Always On. Once acceleration was off, that saved number was what let it put
+                        things back. This was one detail I wanted to carry forward for people already
+                        using ExactMouse. The live value on their Mac could just tell me that the old
+                        utility had done its job.
+                    </p>
+                    <p>
+                        ExactMouse used a five-second <code>NSTimer</code> to check the setting. That check
+                        is what makes On and Always On distinct. They start by writing the same value.
+                        When the setting changes, On lets the change stand, and Always On puts its own
+                        value back. I wanted to preserve that choice even after getting rid of the menu.
+                    </p>
+                </section>
+
+                <section id="apple-silicon">
+                    <p class="section-label">The Apple silicon surprise</p>
+                    <h2>The same call wrote two different values.</h2>
+                    <p>
+                        ExactMouse passed <code>-1.0</code> to <code>IOHIDSetAccelerationWithKey</code> to
+                        disable acceleration. The native arm64 version passed the same value. On macOS
+                        15.7.7 it came back as <code>0.0</code>. The old Intel app, running on the same Mac
+                        through Rosetta, read back <code>65535.0</code>.
+                    </p>
+                    <p>
+                        I compared matching arm64 and x86_64 probes and looked at the <code>HIDMouseAcceleration</code> value
+                        in the I/O Registry. The discrepancy was in the write. The arm64 call silently clamped <code>-1.0</code> to zero.
+                        The Intel call stored <code>-65536</code>, interpreted as a signed value,
+                        and the getter returned <code>65535.0</code>. That odd readback was the marker ExactMouse expected.
+                    </p>
+                    <table class="probe">
+                        <caption>Writing <code>-1.0</code> through the acceleration setter on macOS 15.7.7</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Process</th>
+                                <th scope="col">Registry value</th>
+                                <th scope="col">Readback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">arm64</th>
+                                <td><code>0</code></td>
+                                <td><code>0.0</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">x86_64 under Rosetta</th>
+                                <td><code>-65536</code></td>
+                                <td><code>65535.0</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        The registry number from the Intel probe can also show up as <code>18446744073709486080</code>.
+                        That’s <code>-65536</code> displayed as an unsigned
+                        64-bit integer. The separate <code>65535.0</code> is what the acceleration getter
+                        returns. Keeping those two readings straight made it easier to compare the
+                        rewrite with the original.
+                    </p>
+                    <p>
+                        This mattered even before judging how the mouse felt. If On writes zero and
+                        then sees zero on its next check, the mode logic takes that as an outside change
+                        and switches itself Off. Always On would see a setting it needed to correct
+                        and keep making the same ineffective write.
+                    </p>
+                    <p>
+                        The fix was to use <code>IOHIDSetParameter</code> and write the raw 16.16 fixed-point
+                        value. In that representation there are 65,536 integer steps per unit, so <code>-1.0</code> is stored
+                        as <code>-65536</code>. The bridge multiplies by 65,536,
+                        rounds and passes the resulting signed integer. On arm64 that produced the
+                        same registry value and readback as ExactMouse under Rosetta. Restoring a
+                        positive mouse speed works through the same path.
+                    </p>
+                    <p>
+                        I’d started by treating the setter call as the behavior to preserve. Comparing
+                        the registry and readback gave me something more precise to match. It also
+                        explained why the mode logic could be right and still do the wrong thing on
+                        the first check.
+                    </p>
+                </section>
+
+                <section id="background">
+                    <p class="section-label">Rewriting in Blood</p>
+                    <h2>The window and the service have separate jobs.</h2>
+                    <p>
+                        I put the three modes, config, daemon loop, command-line tool and settings window
+                        in Blood. The window uses Blood’s native UI library. In <code>mac/pointer_system.c</code>, the C bridge
+                        talks to IOKit, reads the live values and enumerates pointing devices.
+                        It resolves the private symbols with <code>dlsym</code> so a
+                        missing symbol can be handled at runtime.
+                    </p>
+                    <p>
+                        The config lives at <code>~/Library/Application Support/PrecisionPointer/config.json</code>.
+                        I kept the old mode numbers under <code>mode</code>. On the first run, the app can
+                        seed <code>original_accel</code> from the old SteelSeries preference if it’s there.
+                        That saved value is useful if you’re switching with acceleration already disabled.
+                        In normal use, going from Off to an active mode captures the current mouse
+                        speed so there’s a value to go back to.
+                    </p>
+                    <p>
+                        At login, a per-user LaunchAgent called <code>com.precisionpointer.daemon</code> starts
+                        the app in its headless mode. It checks for config changes every 250 milliseconds
+                        and checks the live mouse setting once a second. The fast config poll picks up
+                        changes from the window. The one-second check takes the place of ExactMouse’s
+                        five-second timer.
+                    </p>
+                    <p>
+                        The window and the daemon use the same Blood function when a mode is selected.
+                        Given the old mode, the requested mode and the current mouse value, it returns
+                        the config to save and any value to write. The daemon has a separate check
+                        for changes that come from outside the app. If it fails to read the mouse
+                        setting, it waits for another tick. A failed read gives it too little
+                        information to decide that someone changed the speed.
+                    </p>
+                    <p>
+                        I only need the controls when I’m setting the app up or changing something,
+                        so I left out the menu bar icon. Double-clicking the app opens settings.
+                        Closing the window or quitting the settings process leaves the service
+                        running. macOS manages that process through the LaunchAgent.
+                    </p>
+                    <p>
+                        The trackpad is a separate setting in macOS. Its acceleration type is <code>HIDTrackpadAcceleration</code>.
+                        ExactMouse already wrote only <code>HIDMouseAcceleration</code>, and Precision Pointer keeps that
+                        boundary. The settings window reads and displays the live trackpad value.
+                        The app’s writes go to the mouse key, so the trackpad keeps the macOS curve.
+                    </p>
+                </section>
+
+                <section id="settings">
+                    <p class="section-label">The settings window</p>
+                    <h2>I wanted to see what was running.</h2>
+                    <p>
+                        Without a menu bar icon, the window is where I go to check both the selected
+                        mode and what macOS is doing. Those are two different pieces of information.
+                        The mode cards show what I asked for. The live status shows whether the
+                        service is running and whether mouse acceleration is currently off. The
+                        connected-device list and live trackpad value sit below the mode picker so I
+                        can see what macOS is reporting for each kind of device.
+                    </p>
+                    <figure class="settings-window">
+                        <img
+                            src="/images/precision-pointer/window.png"
+                            alt="Precision Pointer settings with Always On selected, the background service running, and the live trackpad value displayed"
+                            width="1200"
+                            height="1460"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <figcaption>The settings window with Always On selected. The service controls sit below the mode picker.</figcaption>
+                    </figure>
+                    <p>
+                        Each mode card is a named accessibility button with a selected state.
+                        The <strong>Start at login</strong> switch manages the LaunchAgent. I also wanted an
+                        explicit <strong>Quit Background Service</strong> button. It stops the service,
+                        removes the login agent and restores the saved mouse speed. The order matters.
+                        If the agent is still running when the speed is restored, Always On can see the
+                        change and undo it.
+                    </p>
+                    <p>
+                        I worked through the window with coding agents, leaving voice notes as I
+                        reviewed each pass. With the shorter layout I could see the mode, the service
+                        status and the way to stop it in one window. The final version fits its height
+                        to the content within limits and lets the body scroll when it needs more room.
+                    </p>
+                    <p>
+                        The project has 18 Blood tests. Some check what happens when a mode changes
+                        or the mouse value changes externally. Others cover the config and LaunchAgent
+                        plist. The headless window tests press the centers of the mode cards and use
+                        the accessibility action to select a mode. They also check that the title
+                        bar stays clear and that a longer status message changes the fitted height.
+                    </p>
+                    <p>
+                        <code>blood check</code>, <code>blood lint</code> and <code>blood test</code> all pass.
+                        The linter reports zero findings.
+                    </p>
+                </section>
+            </div>
+
+            <footer id="download" class="download" aria-labelledby="download-title">
+                <p class="section-label">Try it</p>
+                <h2 id="download-title">Download Precision Pointer</h2>
+                <p>
+                    Unzip the download, move <strong>Precision Pointer.app</strong> to Applications and
+                    open it. If you’re switching from ExactMouse, quit it and remove its login item
+                    first so the two tools won’t compete over the mouse setting.
+                </p>
+                <div class="download-file">
+                    <a class="download-button" href={post.download} download data-astro-reload>
+                        <ArrowIcon direction="down" class="size-5" />
+                        Download for Mac
+                    </a>
+                    <p>Apple silicon · macOS 15+ · ZIP, 2.3 MB · Version {post.version}</p>
+                </div>
+                <p>The app is signed with a Developer ID and notarized by Apple. The notarization ticket is stapled to the app.</p>
+                <ul class="release-links">
+                    <li><a href={post.checksums} data-astro-reload>SHA-256 checksums</a></li>
+                    <li><a href="https://github.com/danielcluff/precision-pointer">Source code and documentation</a></li>
+                </ul>
+            </footer>
+        </article>
+    </main>
+</SiteLayout>
+
+<style>
+    .post {
+        padding-block: 2.5rem 6rem;
+    }
+    .back-link, .byline {
+        color: #aaa;
+        font-size: .83rem;
+    }
+    .back-link:hover {
+        color: var(--color-rose-400);
+    }
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .7fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+        margin-block: 3rem 4rem;
+    }
+    .eyebrow, .section-label {
+        color: var(--color-sky-400);
+        font: .73rem/1.7 ui-monospace, monospace;
+        letter-spacing: .11em;
+        text-transform: uppercase;
+    }
+    h1 {
+        margin-block: 1.25rem;
+        font-size: clamp(4rem, 8vw, 7.5rem);
+        font-weight: 700;
+        line-height: .96;
+        letter-spacing: -.075em;
+    }
+    .title-line {
+        display: block;
+    }
+    .period, .section-label {
+        color: var(--color-rose-400);
+    }
+    .lede {
+        max-width: 34rem;
+        color: #ddd;
+        font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+        line-height: 1.55;
+        text-wrap: pretty;
+    }
+    .byline {
+        margin-top: 1.6rem;
+    }
+    .hero-art {
+        display: grid;
+        place-items: center;
+        width: min(100%, 26rem);
+        aspect-ratio: 1;
+        justify-self: center;
+        border: 1px solid #34434a;
+        border-radius: .75rem;
+        background: radial-gradient(ellipse at 50% 40%, #223139, #191d21 75%);
+    }
+    .hero-art img {
+        width: 83%;
+        height: auto;
+    }
+    .overview {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: clamp(2rem, 5vw, 4.5rem);
+        padding: clamp(1.25rem, 3vw, 2.65rem);
+        border: 1px solid #404040;
+        border-radius: .5rem;
+        background: #1c1c1c;
+    }
+    .overview p {
+        margin-top: 1rem;
+        color: #ddd;
+        font-size: clamp(1.03rem, 1.48vw, 1.3rem);
+        line-height: 1.65;
+    }
+    .overview li + li {
+        border-top: 1px solid #363636;
+    }
+    .overview li a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: .75rem;
+        padding-block: .7rem;
+    }
+    .overview li:first-child a {
+        padding-top: 0;
+    }
+    .overview li:last-child a {
+        padding-bottom: 0;
+    }
+    .overview li a:hover, .overview li a :global(svg) {
+        color: var(--color-rose-400);
+    }
+    .overview strong {
+        font-size: .95rem;
+    }
+    .overview small {
+        display: block;
+        margin-top: .15rem;
+        color: #aaa;
+        font-size: .83rem;
+        line-height: 1.5;
+    }
+    .post-body, .download {
+        max-width: 46rem;
+        margin-inline: auto;
+    }
+    .post-body section, .download {
+        margin-top: 4.5rem;
+        scroll-margin-top: 2rem;
+    }
+    .post-body h2, .download h2 {
+        margin-block: .8rem 1.5rem;
+        font-size: clamp(1.8rem, 3.1vw, 2.6rem);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+    }
+    .post-body section > p:not(.section-label), .download > p:not(.section-label) {
+        margin-block: 1.2rem;
+        color: #d4d4d4;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    .post-body strong, .download strong {
+        color: #fafafa;
+    }
+    .post-body code {
+        color: #f5f5f5;
+        font-size: .9em;
+        overflow-wrap: anywhere;
+    }
+    .modes, .probe {
+        margin-block: 1.6rem;
+        color: #d4d4d4;
+        line-height: 1.55;
+    }
+    .modes > div {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        gap: .7rem;
+        padding: .9rem 0;
+        border-top: 1px solid #404040;
+    }
+    .modes > div:last-child {
+        border-bottom: 1px solid #404040;
+    }
+    .modes dt, .probe th {
+        color: #fafafa;
+        font-weight: 600;
+    }
+    .probe {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: .95rem;
+    }
+    .probe caption, figcaption {
+        color: #bdbdbd;
+        font-size: .88rem;
+        line-height: 1.6;
+    }
+    .probe caption {
+        padding-bottom: .65rem;
+        text-align: left;
+    }
+    .probe th, .probe td {
+        padding: .65rem clamp(.4rem, 1.6vw, 1rem);
+        border-bottom: 1px solid #404040;
+    }
+    .probe thead {
+        background: #242424;
+    }
+    .probe td code {
+        white-space: nowrap;
+    }
+    .settings-window {
+        max-width: 600px;
+        margin: 2rem auto;
+    }
+    .settings-window img {
+        width: 100%;
+        height: auto;
+        border-radius: .65rem;
+    }
+    figcaption {
+        margin-top: .7rem;
+    }
+    .download {
+        padding-top: 2rem;
+        border-top: 1px solid #404040;
+    }
+    .download-file {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .85rem 1.25rem;
+        margin-block: 1.6rem;
+        color: #d4d4d4;
+        font-size: .9rem;
+    }
+    .download-button {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .85rem 1.2rem;
+        border-radius: .55rem;
+        background: #f4f4f5;
+        color: #171717;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    .download-button:hover {
+        background: #bae6fd;
+    }
+    .release-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem 1.5rem;
+        font-size: .95rem;
+    }
+    .release-links a {
+        color: #fda4af;
+        text-decoration: underline;
+        text-underline-offset: .25em;
+    }
+    .release-links a:hover {
+        color: white;
+    }
+    @media (max-width: 740px) {
+        .post {
+            padding-top: 1.5rem;
+        }
+        .hero, .overview {
+            grid-template-columns: 1fr;
+        }
+        .hero {
+            margin-block: 2rem 2.5rem;
+        }
+        h1 {
+            font-size: clamp(3rem, 12vw, 5.2rem);
+        }
+        .hero-art {
+            width: min(100%, 15rem);
+        }
+        .post-body section, .download {
+            margin-top: 3.3rem;
+        }
+    }
+    @media (max-width: 400px) {
+        .modes > div {
+            grid-template-columns: 1fr;
+            gap: .15rem;
+        }
+    }
+</style>

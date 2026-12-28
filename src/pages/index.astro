@@ -2,7 +2,21 @@
 import ShipHologram from "../components/ShipHologram.astro";
 import ArrowIcon from "../components/ArrowIcon.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { precisionPointer } from "../data/precision-pointer";
 const projects = [
+    {
+        title: "Precision Pointer",
+        category: "Desktop application",
+        href: precisionPointer.href,
+        link: "The story & download",
+        image: precisionPointer.icon,
+        alt: precisionPointer.iconAlt,
+        skills: "Blood · C · IOKit · macOS",
+        paragraphs: [
+            "A native Apple silicon rewrite of the SteelSeries ExactMouse Tool. It turns off mouse acceleration and keeps the trackpad on the macOS tracking curve.",
+            "A background service applies the selected mouse mode at login. Open the app when you want to change modes or check what’s running.",
+        ],
+    },
     {
         title: "Clipboard Sync",
         category: "Desktop application",
